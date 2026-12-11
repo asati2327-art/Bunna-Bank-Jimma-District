@@ -1,131 +1,45 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bunna Bank - Jimma District KPI</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f4f7;color:#222}
-header{background:#0b6b3a;color:#fff;padding:14px;text-align:center}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px;opacity:.9}
-.wrap{max-width:900px;margin:12px auto;padding:0 12px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
-h2{margin:0 0 10px;color:#0b6b3a;font-size:18px}h3{margin:14px 0 6px;font-size:15px}
-input,select,button{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
-button{background:#0b6b3a;color:#fff;border:0;font-weight:700;cursor:pointer}button.sec{background:#eee;color:#222}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{flex:1}.tabs button.off{background:#d9e8df;color:#222}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:7px;text-align:left}th{background:#0b6b3a;color:#fff}
-.badge{padding:3px 8px;border-radius:20px;font-size:12px;background:#ffe8a3}.ok{background:#c8f7d0}.small{font-size:12px;color:#666}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:#eef7f0;border-radius:10px;padding:10px}.kpi b{font-size:20px;color:#0b6b3a}.kpi span{font-size:12px}
-.hidden{display:none}.row{display:flex;gap:8px}.row>*{flex:1}
-</style></head><body>
-<header><h1>🏦 BUNNA BANK - JIMMA DISTRICT</h1><p>Daily KPI • 24 Branches • Director / Manager / Staff</p></header>
-<div class="wrap">
-
-<!-- LOGIN / REGISTER -->
-<div id="auth" class="card">
-<h2>Login / Register</h2>
-<div class="tabs"><button id="tLogin" onclick="showTab('login')">Login</button><button id="tReg" class="off" onclick="showTab('reg')">Register</button></div>
-<div id="loginBox">
-<input id="lUser" placeholder="Username"><input id="lPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p class="small">Director demo: <b>director</b> / <b>Director123</b><br>New staff? Register first, Director must approve you.</p>
-</div>
-<div id="regBox" class="hidden">
-<input id="rName" placeholder="Full Name"><input id="rUser" placeholder="Choose Username"><input id="rPass" type="password" placeholder="Choose Password">
-<select id="rBranch"></select>
-<select id="rRole"><option value="staff">Staff</option><option value="manager">Branch Manager</option></select>
-<button onclick="register()">Submit for Approval</button><p class="small">After register, wait for Director approval.</p>
-</div>
-<p id="authMsg" class="small"></p>
-</div>
-
-<!-- APP -->
-<div id="app" class="hidden">
-<div class="card"><b id="welcome"></b><p class="small" id="myInfo"></p><button class="sec" onclick="logout()">Logout</button></div>
-
-<div class="tabs"><button id="tbEntry" onclick="showPage('entry')">📝 Daily KPI Entry</button><button id="tbDash" onclick="showPage('dash')">📊 Dashboard</button><button id="tbApprove" onclick="showPage('approve')">✅ Approve Users</button></div>
-
-<!-- ENTRY -->
-<div id="pageEntry" class="card">
-<h2>Daily KPI Entry</h2>
-<label>Date</label><input id="kDate" type="date">
-<label>Branch</label><select id="kBranch"></select>
-<div class="grid">
-<div>Deposit (Birr)<input id="k1" type="number" value="0"></div>
-<div>Customer Base<input id="k2" type="number" value="0"></div>
-<div>IFB (Birr)<input id="k3" type="number" value="0"></div>
-<div>FCY (USD)<input id="k4" type="number" value="0"></div>
-<div>DFS Disbursement (Birr)<input id="k5" type="number" value="0"></div>
-<div>DFS Collection (Birr)<input id="k6" type="number" value="0"></div>
-<div>RTGS Incoming (Birr)<input id="k7" type="number" value="0"></div>
-<div>Mobile Activation<input id="k8" type="number" value="0"></div>
-<div>Quality Merchant<input id="k9" type="number" value="0"></div>
-</div>
-<button onclick="saveKPI()">Save Daily KPI</button><p id="saveMsg" class="small"></p>
-</div>
-
-<!-- DASHBOARD -->
-<div id="pageDash" class="card hidden">
-<h2>Dashboard</h2>
-<div class="row"><select id="fBranch" onchange="renderDash()"></select><input id="fDate" type="date" onchange="renderDash()"></div>
-<button class="sec" onclick="clearFilter()">Show All</button>
-<div id="totals" class="grid" style="margin-top:10px"></div>
-<h3>Entries</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Branch</th><th>Staff</th><th>Deposit</th><th>Cust.</th><th>IFB</th><th>FCY</th><th>DFS Disb.</th><th>DFS Coll.</th><th>RTGS</th><th>Mobile</th><th>Merchant</th></tr></thead><tbody id="dashBody"></tbody></table></div>
-<button class="sec" onclick="exportCSV()">⬇ Export CSV (Excel)</button>
-</div>
-
-<!-- APPROVE -->
-<div id="pageApprove" class="card hidden">
-<h2>Approve New Users - Director Only</h2>
-<p class="small">Only Director can approve. Approved users can login.</p>
-<div id="pendingList"></div>
-<h3>All Users</h3><div id="allUsers"></div>
-</div>
-
-</div></div>
-<script>
-const BRANCHES=[["118","JIMMA"],["123","GAMBELLA"],["142","NEKEMTE"],["148","ASSOSA"],["149","GHIMBI"],["150","ANGER GUTEE"],["162","BONGA"],["232","NEJO"],["234","GAMBELLA NEW LAND"],["258","ABAJIFAR"],["372","Mizan Teferi"],["377","Teppi"],["378","Metu"],["433","Bedelle"],["435","Agaro"],["458","Metti"],["459","Aman"],["461","Hermata"],["530","Gibe"],["538","Limmu"],["558","Abamegal"],["563","Gesha Branch"],["576","Chora"],["578","Dima"]];
-const KPI_NAMES=["Deposit","Customer Base","IFB","FCY","DFS Disbursement","DFS Collection","RTGS Incoming","Mobile Activation","Quality Merchant"];
-function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
-let users=get("bb_users",[{name:"District Director",user:"director",pass:"Director123",branch:"ALL",role:"director",status:"approved"}]);
-let kpis=get("bb_kpi",[]);
-let me=null;
-function fillBranches(){let h="";BRANCHES.forEach(b=>h+=`<option value="${b[0]} - ${b[1]}">${b[0]} - ${b[1]}</option>`);document.getElementById("rBranch").innerHTML=h;document.getElementById("kBranch").innerHTML=h;
-let f='<option value="ALL">ALL Branches - District Total</option>'+h;document.getElementById("fBranch").innerHTML=f;}
-fillBranches();
-document.getElementById("kDate").value=new Date().toISOString().slice(0,10);
-function showTab(t){document.getElementById("loginBox").classList.toggle("hidden",t!=="login");document.getElementById("regBox").classList.toggle("hidden",t!=="reg");document.getElementById("tLogin").className=t==="login"?"":"off";document.getElementById("tReg").className=t==="reg"?"":"off";}
-function register(){let n=rName.value.trim(),u=rUser.value.trim(),p=rPass.value,b=rBranch.value,r=rRole.value;
-if(!n||!u||!p){authMsg.innerText="Fill all fields";return}
-if(users.find(x=>x.user===u)){authMsg.innerText="Username already exists";return}
-users.push({name:n,user:u,pass:p,branch:b,role:r,status:"pending"});set("bb_users",users);authMsg.innerText="✅ Registered! Wait for Director approval.";showTab("login");}
-function login(){let u=lUser.value.trim(),p=lPass.value;let f=users.find(x=>x.user===u&&x.pass===p);
-if(!f){authMsg.innerText="Wrong username or password";return}
-if(f.status!=="approved"){authMsg.innerText="⏳ Waiting for Director approval. Contact Director.";return}
-me=f;document.getElementById("auth").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
-document.getElementById("welcome").innerText="Welcome, "+f.name+" ("+f.role.toUpperCase()+")";
-document.getElementById("myInfo").innerText="Branch: "+f.branch+" | Username: "+f.user;
-if(f.role!=="director")document.getElementById("tbApprove").style.display="none";
-if(f.role!=="director"){document.getElementById("kBranch").value=f.branch;document.getElementById("kBranch").disabled=true;document.getElementById("fBranch").value=f.branch;}
-else{document.getElementById("kBranch").disabled=false;}
-showPage("entry");renderDash();renderApprove();}
-function logout(){location.reload()}
-function showPage(p){["entry","dash","approve"].forEach(x=>document.getElementById("page"+x[0].toUpperCase()+x.slice(1)).classList.toggle("hidden",x!==p));
-document.getElementById("tbEntry").className=p==="entry"?"":"off";document.getElementById("tbDash").className=p==="dash"?"":"off";document.getElementById("tbApprove").className=p==="approve"?"":"off";
-if(p==="dash")renderDash();if(p==="approve")renderApprove();}
-function saveKPI(){let vals=[];for(let i=1;i<=9;i++)vals.push(Number(document.getElementById("k"+i).value||0));
-let e={date:kDate.value,branch:kBranch.value,staff:me.name+" ("+me.user+")",vals:vals};
-kpis.push(e);set("bb_kpi",kpis);saveMsg.innerText="✅ Saved for "+e.branch+" on "+e.date;renderDash();}
-function filtered(){let fb=fBranch.value,fd=fDate.value;let list=kpis.filter(e=>{
-if(me.role==="manager"||me.role==="staff"){if(e.branch!==me.branch)return false;}
-if(me.role==="staff"&&!e.staff.includes(me.user))return false;
-if(fb!=="ALL"&&e.branch!==fb)return false;if(fd&&e.date!==fd)return false;return true;});return list;}
-function renderDash(){let list=filtered();let tot=[0,0,0,0,0,0,0,0,0];list.forEach(e=>e.vals.forEach((v,i)=>tot[i]+=v));
-let h="";KPI_NAMES.forEach((n,i)=>h+=`<div class="kpi"><span>${n}</span><br><b>${tot[i].toLocaleString()}</b></div>`);document.getElementById("totals").innerHTML=h;
-let rows="";list.slice().reverse().forEach(e=>{rows+=`<tr><td>${e.date}</td><td>${e.branch}</td><td>${e.staff}</td>`+e.vals.map(v=>`<td>${v.toLocaleString()}</td>`).join("")+`</tr>`});document.getElementById("dashBody").innerHTML=rows||"<tr><td colspan=12>No data yet. Enter KPI above.</td></tr>";}
-function clearFilter(){document.getElementById("fDate").value="";if(me.role==="director")document.getElementById("fBranch").value="ALL";renderDash();}
-function renderApprove(){if(!me||me.role!=="director"){document.getElementById("pendingList").innerHTML="Only Director";document.getElementById("allUsers").innerHTML="";return}
-let p=users.filter(u=>u.status==="pending");document.getElementById("pendingList").innerHTML=p.length?p.map((u,i)=>`<div class="card"><b>${u.name}</b> - ${u.user} - ${u.branch} - ${u.role}<br><button onclick="approve('${u.user}')">✅ Approve</button> <button class="sec" onclick="reject('${u.user}')">❌ Reject</button></div>`).join(""):"No pending requests";
-document.getElementById("allUsers").innerHTML=users.map(u=>`${u.name} | ${u.user} | ${u.branch} | ${u.role} | <b>${u.status}</b><br>`).join("");}
-function approve(u){let f=users.find(x=>x.user===u);f.status="approved";set("bb_users",users);renderApprove();}
-function reject(u){users=users.filter(x=>x.user!==u);set("bb_users",users);renderApprove();}
-function exportCSV(){let list=filtered();let csv="Date,Branch,Staff,"+KPI_NAMES.join(",")+"\n"+list.map(e=>e.date+","+e.branch+","+e.staff+","+e.vals.join(",")).join("\n");
-let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Bunna_KPI.csv";a.click();}
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIMMA DISTRICT</title>
+<style>body{font-family:Arial;margin:0;background:#f4f4f4}.top{background:#4A0E0E;color:#fff;text-align:center;padding:20px}.top img{width:90px;height:90px;background:#fff;border-radius:50%;padding:8px}.box{background:#fff;margin:10px;padding:12px;border-radius:10px}input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}button{background:#4A0E0E;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#4A0E0E;color:#fff}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi div{background:#FFF8E1;padding:10px;border-radius:8px;text-align:center}</style></head>
+<body>
+<div id="login" style="background:#4A0E0E;color:#fff;text-align:center;padding:30px 15px;min-height:100vh">
+<img src="IMG_20261210_085934_932.jpg" style="width:100px;height:100px;background:#fff;border-radius:50%;padding:8px">
+<h2>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h2>
+<select id="level"><option value="district">DISTRICT DIRECTOR</option><option value="director">MANAGER / DIRECTOR</option><option value="branch">BRANCH MANAGER</option><option value="staff">BRANCH STAFF</option></select>
+<input id="pass" type="password" placeholder="Enter Password">
+<input id="loginName" type="text" placeholder="Full Name (Branch Users)" style="display:none">
+<button onclick="login()" style="background:#C9A227;color:#000">LOGIN</button>
+<button onclick="showReg()" style="background:#fff;color:#4A0E0E;margin-top:8px">REGISTER - New Branch User</button>
+<p id="err" style="color:yellow"></p><p style="font-size:12px">District:2323 | Manager:1212</p></div>
+<div id="register" style="display:none;background:#4A0E0E;color:#fff;text-align:center;padding:30px 15px;min-height:100vh">
+<h2>REGISTER</h2><select id="regRole"><option value="branch">Branch Manager</option><option value="staff">Branch Staff</option></select>
+<select id="regBranch"></select><input id="regName" type="text" placeholder="Full Name"><input id="regPass" type="password" placeholder="Create Password"><input id="regPass2" type="password" placeholder="Confirm Password">
+<button onclick="doRegister()" style="background:#C9A227;color:#000">SUBMIT FOR APPROVAL</button>
+<button onclick="showLogin()" style="background:#fff;color:#4A0E0E;margin-top:8px">BACK TO LOGIN</button><p id="regErr" style="color:yellow"></p></div>
+<div id="app" style="display:none">
+<div class="top"><img src="IMG_20261210_085934_932.jpg"><h1>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h1><p id="who"></p><p id="whoName" style="color:#FFD700"></p></div>
+<div style="display:flex;gap:5px;margin:10px"><button onclick="showTab('dash')" id="tabDash">Dashboard</button><button onclick="showTab('rep')" id="tabRep">Report</button><button onclick="showTab('appr')" id="tabAppr" style="display:none">Approvals</button></div>
+<div id="dash"><div class="box"><h3>KPI - ALL 7 KPIs</h3><div class="kpi"><div>Deposit<br><span id="k_deposit">0</span></div><div>Customer<br><span id="k_customer">0</span></div><div>IFB<br><span id="k_ifb">0</span></div><div>RTGS<br><span id="k_rtgs">0</span></div><div>DFS Disb<br><span id="k_dfsd">0</span></div><div>DFS Coll<br><span id="k_dfsc">0</span></div><div>FCY<br><span id="k_fcy">0</span></div><div>Total<br><span id="k_total">0%</span></div></div></div>
+<div class="box"><h3>Add Record</h3><input id="date" type="date"><select id="branch"></select><select id="kpi"><option>Deposit</option><option>Customer Base</option><option>IFB</option><option>Incoming RTGS</option><option>DFS Disbursement</option><option>DFS Collection</option><option>FCY</option></select><input id="target" type="number" placeholder="Target"><input id="actual" type="number" placeholder="Actual"><input id="accounts" type="number" placeholder="Accounts"><button onclick="add()">SAVE RECORD</button></div></div>
+<div id="rep" style="display:none"><div class="box"><h3><span id="viewTitle">REPORT</span></h3><table><thead><tr><th>Date</th><th>Branch</th><th>KPI</th><th>Target</th><th>Actual</th><th>%</th><th>Acc</th></tr></thead><tbody id="rows"></tbody></table><p id="total" style="font-weight:bold;text-align:center"></p><button onclick="exportCSV()" id="exportBtn">Export Excel</button><button onclick="clearAll()" style="background:#999;margin-top:8px" id="clearBtn">Clear All - Admin Only</button></div></div>
+<div id="appr" style="display:none"><div class="box"><h3>Pending - District Approval</h3><div id="pendingList"></div></div><div class="box"><h3>Approved Users</h3><div id="approvedList"></div></div></div>
+<button onclick="logout()" style="background:#333;margin:10px;width:calc(100% - 20px)">LOGOUT</button></div><script>
+var BRANCHES=["Jimma Branch","Agaro Branch","Bedele Branch","Limmu Genet Branch","Limmu Sakka Branch","Seka Chekorsa Branch","Gomma Branch","Mana Branch","Kersa Branch","Dedo Branch","Omo Nada Branch","Tiro Afeta Branch","Shebe Branch","Chora Botor Branch","Nono Benja Branch","Setema Branch","Sigmo Branch","Gera Branch","Yebu Branch","Bacho Branch","Jimma City Branch","Dedo 2 Branch","Gomma 2 Branch"];
+var ROLE='';var CUR=null;var data=JSON.parse(localStorage.getItem('jimma_all')||'[]');var users=JSON.parse(localStorage.getItem('jimma_users')||'[]');
+function fillBranches(){var o='';for(var i=0;i<BRANCHES.length;i++){o+='<option>'+BRANCHES[i]+'</option>';}document.getElementById('regBranch').innerHTML=o;document.getElementById('branch').innerHTML=o;}fillBranches();
+document.getElementById('level').addEventListener('change',function(){var v=this.value;document.getElementById('loginName').style.display=(v==='branch'||v==='staff')?'block':'none';});
+function showReg(){document.getElementById('login').style.display='none';document.getElementById('register').style.display='block';}
+function showLogin(){document.getElementById('register').style.display='none';document.getElementById('login').style.display='block';}
+function doRegister(){var role=document.getElementById('regRole').value;var br=document.getElementById('regBranch').value;var nm=document.getElementById('regName').value.trim();var p=document.getElementById('regPass').value.trim();var p2=document.getElementById('regPass2').value.trim();if(!nm||!p){document.getElementById('regErr').innerText='Fill Name + Password!';return;}if(p!==p2){document.getElementById('regErr').innerText='Passwords do not match!';return;}users.push({name:nm,role:role,branch:br,pass:p,status:'pending'});localStorage.setItem('jimma_users',JSON.stringify(users));document.getElementById('regErr').innerText='Sent! Wait for District Approval!';}
+function login(){var l=document.getElementById('level').value;var p=document.getElementById('pass').value.trim();var nm=document.getElementById('loginName').value.trim();var pw={district:'2323',director:'1212'};if(l==='district'||l==='director'){if(p!==pw[l]){document.getElementById('err').innerText='Wrong Password! District:2323 Manager:1212';return;}CUR={name:l==='district'?'District Director':'Manager',role:l,branch:'ALL'};}else{var u=null;for(var i=0;i<users.length;i++){if(users[i].name.toLowerCase()===nm.toLowerCase()&&users[i].role===l){u=users[i];}}if(!u){document.getElementById('err').innerText='Not Registered! Click REGISTER!';return;}if(u.status!=='approved'){document.getElementById('err').innerText='Waiting for Approval!';return;}if(u.pass!==p){document.getElementById('err').innerText='Wrong Password!';return;}CUR=u;}ROLE=l;document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';document.getElementById('who').innerText=CUR.role.toUpperCase()+' LEVEL';document.getElementById('whoName').innerText=CUR.name+' - '+(CUR.branch==='ALL'?'ALL BRANCHES':CUR.branch);if(CUR.branch!=='ALL'){document.getElementById('branch').value=CUR.branch;document.getElementById('branch').disabled=true;}var isAdmin=(l==='district'||l==='director');document.getElementById('tabAppr').style.display=isAdmin?'block':'none';document.getElementById('exportBtn').style.display=(l==='staff')?'none':'block';document.getElementById('clearBtn').style.display=isAdmin?'block':'none';showTab('dash');render();renderApproval();}
+function showTab(t){document.getElementById('dash').style.display=t==='dash'?'block':'none';document.getElementById('rep').style.display=t==='rep'?'block':'none';document.getElementById('appr').style.display=t==='appr'?'block':'none';}
+function render(){var rows=data;if(CUR&&CUR.branch!=='ALL'){rows=[];for(var i=0;i<data.length;i++){if(data[i].branch===CUR.branch){rows.push(data[i]);}}}var tT=0,tA=0,tAcc=0;var s={Deposit:0,'Customer Base':0,IFB:0,'Incoming RTGS':0,'DFS Disbursement':0,'DFS Collection':0,FCY:0};for(var j=0;j<rows.length;j++){var r=rows[j];tT+=+r.target;tA+=+r.actual;tAcc+=+r.accounts;if(s[r.kpi]!==undefined){s[r.kpi]+= +r.actual;}}var html='';for(var k=0;k<rows.length;k++){var rr=rows[k];var pp=rr.target?Math.round(rr.actual/rr.target*100):0;html+='<tr><td>'+rr.date+'</td><td>'+rr.branch+'</td><td>'+rr.kpi+'</td><td>'+rr.target+'</td><td>'+rr.actual+'</td><td>'+pp+'%</td><td>'+rr.accounts+'</td></tr>';}document.getElementById('rows').innerHTML=html;document.getElementById('total').innerText='Total Target '+tT+' | Actual '+tA+' | '+(tT?Math.round(tA/tT*100):0)+'% | Accounts '+tAcc;document.getElementById('viewTitle').innerText=(CUR&&CUR.branch==='ALL')?'DISTRICT REPORT - ALL':'BRANCH REPORT - '+CUR.branch;document.getElementById('k_deposit').innerText=s['Deposit'];document.getElementById('k_customer').innerText=tAcc;document.getElementById('k_ifb').innerText=s['IFB'];document.getElementById('k_rtgs').innerText=s['Incoming RTGS'];document.getElementById('k_dfsd').innerText=s['DFS Disbursement'];document.getElementById('k_dfsc').innerText=s['DFS Collection'];document.getElementById('k_fcy').innerText=s['FCY'];document.getElementById('k_total').innerText=(tT?Math.round(tA/tT*100):0)+'%';}
+function add(){var r={date:document.getElementById('date').value,branch:document.getElementById('branch').value,kpi:document.getElementById('kpi').value,target:document.getElementById('target').value||0,actual:document.getElementById('actual').value||0,accounts:document.getElementById('accounts').value||0};if(!r.date){alert('Add Date');return;}data.push(r);localStorage.setItem('jimma_all',JSON.stringify(data));render();alert('Saved!');}
+function exportCSV(){if(ROLE==='staff'){alert('Staff cannot Export');return;}var csv='Date,Branch,KPI,Target,Actual,Accounts\n';for(var i=0;i<data.length;i++){var r=data[i];csv+=r.date+','+r.branch+','+r.kpi+','+r.target+','+r.actual+','+r.accounts+'\n';}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='JIMMA_REPORT.csv';a.click();}
+function clearAll(){if(!(ROLE==='district'||ROLE==='director')){alert('Admin Only!');return;}if(confirm('Clear all?')){data=[];localStorage.removeItem('jimma_all');render();}}
+function renderApproval(){var pend='';var appr='';for(var i=0;i<users.length;i++){var u=users[i];if(u.status==='pending'){pend+='<div style="border:1px solid #ddd;padding:8px;margin:5px;text-align:left"><b>'+u.name+'</b><br>'+u.role+' - '+u.branch+'<br><button onclick="approve('+i+')" style="background:green;margin-top:5px">APPROVE</button><button onclick="reject('+i+')" style="background:red;margin-top:5px">REJECT</button></div>';}else{appr+='<div style="text-align:left;padding:5px">YES '+u.name+' - '+u.role+' - '+u.branch+'</div>';}}document.getElementById('pendingList').innerHTML=pend||'No pending';document.getElementById('approvedList').innerHTML=appr||'No approved yet';}
+function approve(i){users[i].status='approved';localStorage.setItem('jimma_users',JSON.stringify(users));renderApproval();alert('Approved '+users[i].name);}
+function reject(i){if(confirm('Reject?')){users.splice(i,1);localStorage.setItem('jimma_users',JSON.stringify(users));renderApproval();}}
+function logout(){location.reload();}
+document.getElementById('date').valueAsDate=new Date();
 </script></body></html>
