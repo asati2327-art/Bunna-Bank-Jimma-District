@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bunna Bank - Jimma District Dashboard</title>
+<style>body{font-family:sans-serif;background:#f4f6f8;margin:0;padding:16px}h1{color:#0b6b3a}.card{background:#fff;padding:16px;border-radius:12px;margin:12px 0}input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}button{background:#0b6b3a;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-size:16px}.big{font-size:24px;font-weight:bold}</style>
+</head><body>
+<h1>Bunna Bank 🏦</h1><p>Jimma District - Dashboard</p>
+<div class="card"><h3>Totals</h3><p>Total Deposits: <span class="big" id="dep">0</span></p><p>Total Loans: <span class="big" id="loan">0</span></p></div>
+<div class="card"><h3>Loan Interest Calculator</h3>
+Loan Amount <input id="amt" type="number" placeholder="e.g. 100000">
+Interest % <input id="rate" type="number" placeholder="e.g. 12">
+Months <input id="mon" type="number" placeholder="e.g. 12">
+<button onclick="calc()">Calculate</button>
+<p>Interest: <b id="int">-</b></p><p>Total to Pay: <b id="tot">-</b></p></div>
+<script>
+function fmt(n){return n.toLocaleString('en-US')}
+function calc(){let a=+document.getElementById('amt').value||0;let r=+document.getElementById('rate').value||0;let m=+document.getElementById('mon').value||0;let interest=a*r/100*m/12;let total=a+interest;document.getElementById('int').innerText=fmt(Math.round(interest))+" Birr";document.getElementById('tot').innerText=fmt(Math.round(total))+" Birr";document.getElementById('dep').innerText=fmt(Math.round(total));document.getElementById('loan').innerText=fmt(a)+" Birr";}
+</script></body></html>
