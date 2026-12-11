@@ -1,17 +1,131 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bunna Bank - Jimma District Dashboard</title>
-<style>body{font-family:sans-serif;background:#f4f6f8;margin:0;padding:16px}h1{color:#0b6b3a}.card{background:#fff;padding:16px;border-radius:12px;margin:12px 0}input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}button{background:#0b6b3a;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-size:16px}.big{font-size:24px;font-weight:bold}</style>
-</head><body>
-<h1>Bunna Bank 🏦</h1><p>Jimma District - Dashboard</p>
-<div class="card"><h3>Totals</h3><p>Total Deposits: <span class="big" id="dep">0</span></p><p>Total Loans: <span class="big" id="loan">0</span></p></div>
-<div class="card"><h3>Loan Interest Calculator</h3>
-Loan Amount <input id="amt" type="number" placeholder="e.g. 100000">
-Interest % <input id="rate" type="number" placeholder="e.g. 12">
-Months <input id="mon" type="number" placeholder="e.g. 12">
-<button onclick="calc()">Calculate</button>
-<p>Interest: <b id="int">-</b></p><p>Total to Pay: <b id="tot">-</b></p></div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bunna Bank - Jimma District KPI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f4f7;color:#222}
+header{background:#0b6b3a;color:#fff;padding:14px;text-align:center}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px;opacity:.9}
+.wrap{max-width:900px;margin:12px auto;padding:0 12px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+h2{margin:0 0 10px;color:#0b6b3a;font-size:18px}h3{margin:14px 0 6px;font-size:15px}
+input,select,button{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{background:#0b6b3a;color:#fff;border:0;font-weight:700;cursor:pointer}button.sec{background:#eee;color:#222}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{flex:1}.tabs button.off{background:#d9e8df;color:#222}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:7px;text-align:left}th{background:#0b6b3a;color:#fff}
+.badge{padding:3px 8px;border-radius:20px;font-size:12px;background:#ffe8a3}.ok{background:#c8f7d0}.small{font-size:12px;color:#666}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:#eef7f0;border-radius:10px;padding:10px}.kpi b{font-size:20px;color:#0b6b3a}.kpi span{font-size:12px}
+.hidden{display:none}.row{display:flex;gap:8px}.row>*{flex:1}
+</style></head><body>
+<header><h1>🏦 BUNNA BANK - JIMMA DISTRICT</h1><p>Daily KPI • 24 Branches • Director / Manager / Staff</p></header>
+<div class="wrap">
+
+<!-- LOGIN / REGISTER -->
+<div id="auth" class="card">
+<h2>Login / Register</h2>
+<div class="tabs"><button id="tLogin" onclick="showTab('login')">Login</button><button id="tReg" class="off" onclick="showTab('reg')">Register</button></div>
+<div id="loginBox">
+<input id="lUser" placeholder="Username"><input id="lPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="small">Director demo: <b>director</b> / <b>Director123</b><br>New staff? Register first, Director must approve you.</p>
+</div>
+<div id="regBox" class="hidden">
+<input id="rName" placeholder="Full Name"><input id="rUser" placeholder="Choose Username"><input id="rPass" type="password" placeholder="Choose Password">
+<select id="rBranch"></select>
+<select id="rRole"><option value="staff">Staff</option><option value="manager">Branch Manager</option></select>
+<button onclick="register()">Submit for Approval</button><p class="small">After register, wait for Director approval.</p>
+</div>
+<p id="authMsg" class="small"></p>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+<div class="card"><b id="welcome"></b><p class="small" id="myInfo"></p><button class="sec" onclick="logout()">Logout</button></div>
+
+<div class="tabs"><button id="tbEntry" onclick="showPage('entry')">📝 Daily KPI Entry</button><button id="tbDash" onclick="showPage('dash')">📊 Dashboard</button><button id="tbApprove" onclick="showPage('approve')">✅ Approve Users</button></div>
+
+<!-- ENTRY -->
+<div id="pageEntry" class="card">
+<h2>Daily KPI Entry</h2>
+<label>Date</label><input id="kDate" type="date">
+<label>Branch</label><select id="kBranch"></select>
+<div class="grid">
+<div>Deposit (Birr)<input id="k1" type="number" value="0"></div>
+<div>Customer Base<input id="k2" type="number" value="0"></div>
+<div>IFB (Birr)<input id="k3" type="number" value="0"></div>
+<div>FCY (USD)<input id="k4" type="number" value="0"></div>
+<div>DFS Disbursement (Birr)<input id="k5" type="number" value="0"></div>
+<div>DFS Collection (Birr)<input id="k6" type="number" value="0"></div>
+<div>RTGS Incoming (Birr)<input id="k7" type="number" value="0"></div>
+<div>Mobile Activation<input id="k8" type="number" value="0"></div>
+<div>Quality Merchant<input id="k9" type="number" value="0"></div>
+</div>
+<button onclick="saveKPI()">Save Daily KPI</button><p id="saveMsg" class="small"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="pageDash" class="card hidden">
+<h2>Dashboard</h2>
+<div class="row"><select id="fBranch" onchange="renderDash()"></select><input id="fDate" type="date" onchange="renderDash()"></div>
+<button class="sec" onclick="clearFilter()">Show All</button>
+<div id="totals" class="grid" style="margin-top:10px"></div>
+<h3>Entries</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Branch</th><th>Staff</th><th>Deposit</th><th>Cust.</th><th>IFB</th><th>FCY</th><th>DFS Disb.</th><th>DFS Coll.</th><th>RTGS</th><th>Mobile</th><th>Merchant</th></tr></thead><tbody id="dashBody"></tbody></table></div>
+<button class="sec" onclick="exportCSV()">⬇ Export CSV (Excel)</button>
+</div>
+
+<!-- APPROVE -->
+<div id="pageApprove" class="card hidden">
+<h2>Approve New Users - Director Only</h2>
+<p class="small">Only Director can approve. Approved users can login.</p>
+<div id="pendingList"></div>
+<h3>All Users</h3><div id="allUsers"></div>
+</div>
+
+</div></div>
 <script>
-function fmt(n){return n.toLocaleString('en-US')}
-function calc(){let a=+document.getElementById('amt').value||0;let r=+document.getElementById('rate').value||0;let m=+document.getElementById('mon').value||0;let interest=a*r/100*m/12;let total=a+interest;document.getElementById('int').innerText=fmt(Math.round(interest))+" Birr";document.getElementById('tot').innerText=fmt(Math.round(total))+" Birr";document.getElementById('dep').innerText=fmt(Math.round(total));document.getElementById('loan').innerText=fmt(a)+" Birr";}
+const BRANCHES=[["118","JIMMA"],["123","GAMBELLA"],["142","NEKEMTE"],["148","ASSOSA"],["149","GHIMBI"],["150","ANGER GUTEE"],["162","BONGA"],["232","NEJO"],["234","GAMBELLA NEW LAND"],["258","ABAJIFAR"],["372","Mizan Teferi"],["377","Teppi"],["378","Metu"],["433","Bedelle"],["435","Agaro"],["458","Metti"],["459","Aman"],["461","Hermata"],["530","Gibe"],["538","Limmu"],["558","Abamegal"],["563","Gesha Branch"],["576","Chora"],["578","Dima"]];
+const KPI_NAMES=["Deposit","Customer Base","IFB","FCY","DFS Disbursement","DFS Collection","RTGS Incoming","Mobile Activation","Quality Merchant"];
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+let users=get("bb_users",[{name:"District Director",user:"director",pass:"Director123",branch:"ALL",role:"director",status:"approved"}]);
+let kpis=get("bb_kpi",[]);
+let me=null;
+function fillBranches(){let h="";BRANCHES.forEach(b=>h+=`<option value="${b[0]} - ${b[1]}">${b[0]} - ${b[1]}</option>`);document.getElementById("rBranch").innerHTML=h;document.getElementById("kBranch").innerHTML=h;
+let f='<option value="ALL">ALL Branches - District Total</option>'+h;document.getElementById("fBranch").innerHTML=f;}
+fillBranches();
+document.getElementById("kDate").value=new Date().toISOString().slice(0,10);
+function showTab(t){document.getElementById("loginBox").classList.toggle("hidden",t!=="login");document.getElementById("regBox").classList.toggle("hidden",t!=="reg");document.getElementById("tLogin").className=t==="login"?"":"off";document.getElementById("tReg").className=t==="reg"?"":"off";}
+function register(){let n=rName.value.trim(),u=rUser.value.trim(),p=rPass.value,b=rBranch.value,r=rRole.value;
+if(!n||!u||!p){authMsg.innerText="Fill all fields";return}
+if(users.find(x=>x.user===u)){authMsg.innerText="Username already exists";return}
+users.push({name:n,user:u,pass:p,branch:b,role:r,status:"pending"});set("bb_users",users);authMsg.innerText="✅ Registered! Wait for Director approval.";showTab("login");}
+function login(){let u=lUser.value.trim(),p=lPass.value;let f=users.find(x=>x.user===u&&x.pass===p);
+if(!f){authMsg.innerText="Wrong username or password";return}
+if(f.status!=="approved"){authMsg.innerText="⏳ Waiting for Director approval. Contact Director.";return}
+me=f;document.getElementById("auth").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
+document.getElementById("welcome").innerText="Welcome, "+f.name+" ("+f.role.toUpperCase()+")";
+document.getElementById("myInfo").innerText="Branch: "+f.branch+" | Username: "+f.user;
+if(f.role!=="director")document.getElementById("tbApprove").style.display="none";
+if(f.role!=="director"){document.getElementById("kBranch").value=f.branch;document.getElementById("kBranch").disabled=true;document.getElementById("fBranch").value=f.branch;}
+else{document.getElementById("kBranch").disabled=false;}
+showPage("entry");renderDash();renderApprove();}
+function logout(){location.reload()}
+function showPage(p){["entry","dash","approve"].forEach(x=>document.getElementById("page"+x[0].toUpperCase()+x.slice(1)).classList.toggle("hidden",x!==p));
+document.getElementById("tbEntry").className=p==="entry"?"":"off";document.getElementById("tbDash").className=p==="dash"?"":"off";document.getElementById("tbApprove").className=p==="approve"?"":"off";
+if(p==="dash")renderDash();if(p==="approve")renderApprove();}
+function saveKPI(){let vals=[];for(let i=1;i<=9;i++)vals.push(Number(document.getElementById("k"+i).value||0));
+let e={date:kDate.value,branch:kBranch.value,staff:me.name+" ("+me.user+")",vals:vals};
+kpis.push(e);set("bb_kpi",kpis);saveMsg.innerText="✅ Saved for "+e.branch+" on "+e.date;renderDash();}
+function filtered(){let fb=fBranch.value,fd=fDate.value;let list=kpis.filter(e=>{
+if(me.role==="manager"||me.role==="staff"){if(e.branch!==me.branch)return false;}
+if(me.role==="staff"&&!e.staff.includes(me.user))return false;
+if(fb!=="ALL"&&e.branch!==fb)return false;if(fd&&e.date!==fd)return false;return true;});return list;}
+function renderDash(){let list=filtered();let tot=[0,0,0,0,0,0,0,0,0];list.forEach(e=>e.vals.forEach((v,i)=>tot[i]+=v));
+let h="";KPI_NAMES.forEach((n,i)=>h+=`<div class="kpi"><span>${n}</span><br><b>${tot[i].toLocaleString()}</b></div>`);document.getElementById("totals").innerHTML=h;
+let rows="";list.slice().reverse().forEach(e=>{rows+=`<tr><td>${e.date}</td><td>${e.branch}</td><td>${e.staff}</td>`+e.vals.map(v=>`<td>${v.toLocaleString()}</td>`).join("")+`</tr>`});document.getElementById("dashBody").innerHTML=rows||"<tr><td colspan=12>No data yet. Enter KPI above.</td></tr>";}
+function clearFilter(){document.getElementById("fDate").value="";if(me.role==="director")document.getElementById("fBranch").value="ALL";renderDash();}
+function renderApprove(){if(!me||me.role!=="director"){document.getElementById("pendingList").innerHTML="Only Director";document.getElementById("allUsers").innerHTML="";return}
+let p=users.filter(u=>u.status==="pending");document.getElementById("pendingList").innerHTML=p.length?p.map((u,i)=>`<div class="card"><b>${u.name}</b> - ${u.user} - ${u.branch} - ${u.role}<br><button onclick="approve('${u.user}')">✅ Approve</button> <button class="sec" onclick="reject('${u.user}')">❌ Reject</button></div>`).join(""):"No pending requests";
+document.getElementById("allUsers").innerHTML=users.map(u=>`${u.name} | ${u.user} | ${u.branch} | ${u.role} | <b>${u.status}</b><br>`).join("");}
+function approve(u){let f=users.find(x=>x.user===u);f.status="approved";set("bb_users",users);renderApprove();}
+function reject(u){users=users.filter(x=>x.user!==u);set("bb_users",users);renderApprove();}
+function exportCSV(){let list=filtered();let csv="Date,Branch,Staff,"+KPI_NAMES.join(",")+"\n"+list.map(e=>e.date+","+e.branch+","+e.staff+","+e.vals.join(",")).join("\n");
+let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Bunna_KPI.csv";a.click();}
 </script></body></html>
