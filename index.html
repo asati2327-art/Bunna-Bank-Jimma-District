@@ -3,56 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bunna Bank - Jimma District</title>
+<title>Jimma District Daily Activity & Performance</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4}
-.top{background:#0b5c3f;color:white;text-align:center;padding:25px 15px}
-.top img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid white;background:white}
-.top h1{margin:10px 0 5px;font-size:28px}
-.top p{margin:0;opacity:.9}
-nav{background:#083d2a;color:white;display:flex;justify-content:center;gap:20px;padding:12px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold}
-.box{background:white;margin:15px;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.box h2{color:#0b5c3f;margin-top:0}
-.btn{display:inline-block;background:#f2b705;color:#000;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px}
-.footer{background:#083d2a;color:white;text-align:center;padding:15px;margin-top:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#4a0000;color:white;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:30px 15px 20px}
+.logo{width:170px;height:170px;object-fit:cover;border-radius:50%;background:white;border:5px solid white}
+h1{text-align:center;font-size:28px;line-height:1.2;margin:20px 0;text-transform:uppercase}
+select,input{width:100%;max-width:420px;padding:14px;border-radius:10px;border:none;font-size:16px;margin-bottom:12px}
+.login{width:100%;max-width:420px;padding:14px;background:#d4a017;border:none;border-radius:10px;font-weight:bold;font-size:17px;cursor:pointer}
+.register{width:100%;max-width:420px;padding:14px;background:white;color:#4a0000;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
+.info{margin-top:15px;opacity:.9}
+.msg{color:#ffdd00;text-align:center;max-width:420px;margin:10px 0}
+.page{display:none;width:100%;max-width:420px;background:white;color:#222;border-radius:12px;padding:18px}
+.page h2{color:#4a0000;margin-top:0}
+.page input,.page select{border:1px solid #ccc}
+.page button{width:100%;padding:12px;background:#4a0000;color:white;border:none;border-radius:8px;font-weight:bold;margin-top:10px}
+.link{color:white;text-align:center;margin-top:18px;font-size:13px;cursor:pointer;text-decoration:underline}
+.privacy{background:white;color:#222;border-radius:12px;padding:18px;max-width:420px}
+.privacy h2{color:#4a0000}
 </style>
 </head>
 <body>
-
-<div class="top">
-<img src="IMG_20261211_212833_593.jpg" alt="Bunna Bank Logo">
-<h1>BUNNA BANK</h1>
-<p>Jimma District</p>
+<div id="loginPage" style="width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center">
+<img class="logo" src="IMG_20261211_212833_593.jpg" alt="Jimma District Logo">
+<h1>Jimma District<br>Daily Activity &<br>Performance</h1>
+<select id="role"><option>DISTRICT DIRECTOR</option><option>DIRECTOR / DIRECT LEVEL</option><option>DISTRICT STAFF</option><option>BRANCH STAFF</option><option>BRANCH MANAGER</option></select>
+<input id="pass" type="password" placeholder="Enter Password">
+<button class="login" onclick="doLogin()">LOGIN</button>
+<button class="register" onclick="showRegister()">REGISTER - New Branch User</button>
+<div class="msg" id="msg"></div>
+<div class="info">District:2323 | Manager:1212</div>
+<div class="link" onclick="showPrivacy()">Privacy Policy</div>
 </div>
-
-<nav>
-<a href="#">Home</a>
-<a href="#">About Us</a>
-<a href="#">Services</a>
-<a href="#">Branches</a>
-<a href="#">Contact</a>
-</nav>
-
-<div class="box">
-<h2>Welcome to Bunna Bank - Jimma District</h2>
-<p>We are proud to serve our customers in Jimma with trusted banking services, fast service and friendly staff.</p>
-<a class="btn" href="#">Our Services</a>
-</div>
-
-<div class="box">
-<h2>Our Services</h2>
-<p>✅ Savings Account<br>✅ Current Account<br>✅ Loans<br>✅ Mobile Banking<br>✅ Money Transfer</p>
-</div>
-
-<div class="box">
-<h2>Contact Us</h2>
-<p>📍 Jimma, Ethiopia<br>📞 Phone: +251 ...<br>📧 Email: jimma@bunnabank.com</p>
-</div>
-
-<div class="footer">
-© 2026 Bunna Bank - Jimma District. All Rights Reserved.
-</div>
-
+<div id="dash" class="page"><h2>Welcome - Daily Activity</h2><p><b>Role:</b> <span id="roleOut"></span></p><label>Branch</label><input placeholder="Enter Branch Name"><label>Today's Activity</label><input placeholder="e.g. Accounts opened"><label>Performance / Amount</label><input placeholder="Enter number" type="number"><button onclick="alert('Saved! Thank you.')">SUBMIT DAILY REPORT</button><button onclick="logout()" style="background:#666">LOGOUT</button></div>
+<div id="reg" class="page"><h2>Register - New Branch User</h2><label>Full Name</label><input placeholder="Full Name"><label>Branch</label><input placeholder="Branch Name"><label>Role</label><select><option>BRANCH STAFF</option><option>BRANCH MANAGER</option></select><label>Create Password</label><input type="password" placeholder="Create Password"><button onclick="alert('Registered! Now Login.');logout()">REGISTER</button><button onclick="logout()" style="background:#666">BACK TO LOGIN</button></div>
+<div id="priv" class="privacy" style="display:none"><h2>Privacy Policy - Jimma District App</h2><p>This app is for Bunna Bank Jimma District staff only to report daily activity and performance.</p><p><b>What we collect:</b> Name, Branch, Role, Daily report numbers.</p><p><b>What we DON'T collect:</b> We do NOT collect customer bank account numbers, PINs, or customer passwords.</p><p><b>Use:</b> Data is used only for district performance follow-up.</p><p><b>Security:</b> Do NOT share your password. Logout after use.</p><button onclick="logout()" style="width:100%;padding:12px;background:#4a0000;color:white;border:none;border-radius:8px">BACK</button></div>
+<script>
+function doLogin(){var r=document.getElementById('role').value;var p=document.getElementById('pass').value;if(!p){document.getElementById('msg').innerText='Please enter password';return;}document.getElementById('loginPage').style.display='none';document.getElementById('dash').style.display='block';document.getElementById('roleOut').innerText=r;}
+function showRegister(){document.getElementById('loginPage').style.display='none';document.getElementById('reg').style.display='block';}
+function showPrivacy(){document.getElementById('loginPage').style.display='none';document.getElementById('priv').style.display='block';}
+function logout(){document.getElementById('loginPage').style.display='flex';document.getElementById('dash').style.display='none';document.getElementById('reg').style.display='none';document.getElementById('priv').style.display='none';}
+</script>
 </body>
 </html>
