@@ -1,78 +1,126 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bunna Bank - Jimma District</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff8f0}
-.top{background:#7a1f2b;color:#fff;padding:10px;text-align:center;font-size:13px;font-weight:bold}
-.header{background:#fff;text-align:center;padding:16px 10px}
-.header img{width:260px;max-width:90%}
-.header p{color:#7a1f2b;font-weight:bold;margin:6px 0 0}
-.hero{background:linear-gradient(135deg,#7a1f2b,#b8860b);color:#fff;text-align:center;padding:22px 14px}
-.hero h1{margin:0;font-size:24px}.hero p{font-size:13px;opacity:.9}
-.card{background:#fff;margin:12px;padding:16px;border-radius:16px;box-shadow:0 4px 12px #0001}
-.card h3{margin:0 0 10px;color:#7a1f2b}
-label{font-size:12px;color:#666;font-weight:bold}input,select{width:100%;padding:13px;margin:5px 0 10px;border:1.5px solid #e5e5e5;border-radius:12px;font-size:15px}
-.btn{width:100%;padding:14px;background:#7a1f2b;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:16px}
-.btn2{background:#b8860b;color:#fff}.small{font-size:12px;color:#666;text-align:center}
-.item{border:1px solid #eee;padding:12px;border-radius:12px;margin:8px 0;background:#fafafa}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #eee;padding:8px;text-align:left}
-.badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold}.ok{background:#d1fae5;color:#065f46}.no{background:#fee2e2;color:#991b1b}.wait{background:#fef3c7;color:#92400e}
-.tabs{display:flex;gap:8px;margin:12px}.tabs button{flex:1;padding:13px;border:0;border-radius:12px;background:#fff;font-weight:bold;color:#7a1f2b}.tabs button.on{background:#7a1f2b;color:#fff}
+body{font-family:sans-serif;background:#f5f0eb;margin:0}
+.h{background:#7a1f2b;color:white;padding:18px;text-align:center}
+.h img{width:170px;background:white;border-radius:12px;padding:6px}
+.card{background:white;margin:12px;padding:16px;border-radius:15px}
+input,select,textarea{width:94%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+.btn{background:#7a1f2b;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px}
+.btn2{background:#1a7a3a;color:white;border:none;padding:10px;width:100%;border-radius:10px}
+.btnExcel{background:#0b6e2f;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;margin-top:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.b{background:white;border-radius:15px;padding:14px;text-align:center}
+.b h2{color:#7a1f2b;margin:0;font-size:20px}
+.t{background:white;margin:12px;border-radius:15px;padding:15px}
+.r{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee;font-size:14px}
+.bar{background:#eee;height:10px;border-radius:10px;margin:5px 0}
+.fill{background:#7a1f2b;height:10px;border-radius:10px}
+.tab{display:flex;gap:5px;padding:0 12px}
+.tab button{flex:1;padding:10px;border:none;border-radius:10px;background:#ddd}
+.tab button.on{background:#7a1f2b;color:white}
+.hide{display:none}
+.msg{background:#fff3cd;border:2px solid #ffc107;margin:12px;padding:15px;border-radius:15px}
 </style></head><body>
-<div class="top">☕ Bank of the Visionaries | Jimma District</div>
-<div class="header"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><p>BUNNA BANK - JIMMA DISTRICT</p></div>
-<div id="loginBox" class="card">
-<h3>🔐 Login - Practice Version</h3>
-<label>Your Name - Just Your Name</label>
-<input id="uName" placeholder="e.g. Asefa">
-<label>Password</label>
-<input id="uPass" type="password" placeholder="Director 2323 / Branch 2121">
-<label>Your Role</label>
-<select id="uRole"><option value="branch">Branch Staff</option><option value="director">District Director</option></select>
-<button class="btn" onclick="doLogin()">LOGIN →</button>
-<p class="small">Branch password: <b>2121</b> &nbsp;|&nbsp; Director password: <b>2323</b><br>New user? Register below - Director must approve.</p>
-<hr>
-<label>Your Name</label><input id="rName" placeholder="Your name">
-<label>Your Branch</label><input id="rBranch" placeholder="e.g. Jimma">
-<button class="btn btn2" onclick="doRegister()">📝 REGISTER - Wait for Director Approval</button>
-<div id="loginMsg" style="text-align:center;color:#7a1f2b;font-weight:bold;margin-top:8px"></div>
+
+<div class="h"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><h2>🏦 District Performance Management System</h2><p>Bunna Bank - Jimma District | Best District</p></div>
+
+<div id="login" class="card" style="text-align:center">
+<h3>🔐 Login</h3>
+<select id="role"><option>District Director</option><option>Branch Manager</option><option>Staff</option></select><br>
+<select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select><br>
+<input id="myname" placeholder="Your Name"><br>
+<input type="password" placeholder="Password"><br>
+<button class="btn" onclick="showDash()">Login → Dashboard</button>
+<p>Practice Version</p>
 </div>
-<div id="app" style="display:none">
-<div class="hero"><h1 id="welcome">Welcome</h1><p id="welcome2"></p><button onclick="logout()" style="background:#fff;color:#7a1f2b;border:0;padding:8px 18px;border-radius:20px;font-weight:bold;margin-top:8px">Logout</button></div>
-<div class="tabs"><button id="tStaff" class="on" onclick="show('staff')">👤 Staff</button><button id="tBm" onclick="show('bm')">✅ BM / Approve</button><button id="tDir" onclick="show('dir')">👑 Director</button></div>
-<div id="staff" class="card"><h3>📝 Staff - Post Report</h3>
-<label>Branch</label><input id="sBranch" placeholder="e.g. Jimma">
-<label>Category</label><select id="sCat"><option>💰 Deposit</option><option>👥 Customer</option><option>📱 Mobile Banking</option><option>🏪 Merchants</option><option>💸 DFS Disbursement</option><option>🧾 DFS Collection</option><option>💵 FCY</option></select>
-<label>Target</label><input id="sTarget" type="number" placeholder="100000">
-<label>Actual</label><input id="sActual" type="number" placeholder="85000">
-<button class="btn" onclick="postData()">🚀 SEND TO BM</button><div id="sMsg" style="text-align:center;color:#7a1f2b;font-weight:bold;margin-top:8px"></div></div>
-<div id="bm" class="card" style="display:none"><h3>✅ BM - Check & Approve</h3><div id="bmList"></div></div>
-<div id="dir" class="card" style="display:none"><h3>👑 Director - Approve Users + Only CORRECT Reports</h3><h4 style="color:#7a1f2b">Pending Users</h4><div id="userList"></div><br><button class="btn" onclick="exportExcel()">📥 Download Excel</button><br><br><div id="dirList"></div></div>
+
+<div id="dash" class="hide">
+<div id="showMsg"></div>
+<div class="tab"><button id="t1" class="on" onclick="tab('d1')">Director Dashboard</button><button id="t2" onclick="tab('d2')">Daily Entry</button><button id="t3" onclick="tab('d3')">Director Message</button></div>
+
+<div id="d1">
+<div class="g">
+<div class="b"><h2>23</h2><p>🏢 Branches</p></div>
+<div class="b"><h2>121</h2><p>👥 Staff</p></div>
+<div class="b"><h2>250K+</h2><p>👤 Customer Base</p></div>
+<div class="b"><h2>1.9B</h2><p>💰 Deposit Birr</p></div>
 </div>
-<div class="card small">© 2026 Bunna Bank S.C. - Jimma District • Practice Version • 23 Branches</div>
+<div class="t"><h3>🎯 District Target vs Actual - 9 KPIs - Director View</h3>
+<p><b>1. Deposit:</b> Target 2.2B / Actual 1.9B - 86%</p><div class="bar"><div class="fill" style="width:86%"></div></div>
+<p><b>2. Account Opened:</b> Target 5000 / Actual 4250 - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
+<p><b>3. Customer Base:</b> Target 300K / Actual 250K - 83%</p><div class="bar"><div class="fill" style="width:83%"></div></div>
+<p><b>4. FCY:</b> Target 50M / Actual 41M - 82%</p><div class="bar"><div class="fill" style="width:82%"></div></div>
+<p><b>5. Merchant:</b> Target 500 / Actual 420 - 84%</p><div class="bar"><div class="fill" style="width:84%"></div></div>
+<p><b>6. DFS Collection:</b> Target 800M / Actual 680M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
+<p><b>7. DFS Disbursement:</b> Target 600M / Actual 510M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
+<p><b>8. IFB Deposit:</b> Target 400M / Actual 340M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
+<p><b>9. RTGS:</b> Target 200M / Actual 170M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
+<button class="btnExcel" onclick="downloadExcel()">📥 Download Excel Report</button>
+<p style="font-size:13px;text-align:center">This will download Excel file with all 9 KPIs. You can open it in Excel app.</p>
+</div>
+<div class="t"><h3>🏆 Top Branches Today</h3>
+<div class="r"><span>1. JIMMA - 8 Staff</span><b>95% ✅</b></div>
+<div class="r"><span>2. GAMBELLA - 8 Staff</span><b>92% ✅</b></div>
+<div class="r"><span>3. AGARO - 5 Staff</span><b>88%</b></div>
+<div class="r"><span>4. BEDELLE - 5 Staff</span><b>85%</b></div>
+<div class="r"><span>5. METU - 5 Staff</span><b>82%</b></div>
+</div>
+</div>
+
+<div id="d2" class="hide">
+<div class="card"><h3>📝 Staff Daily Activity - Post 9 KPIs</h3>
+<p>Branch: <b id="showBranch">JIMMA</b> | Name: <b id="showName"></b></p>
+<label>1. Deposit (Birr)</label><input type="number" id="k1" placeholder="e.g. 50000">
+<label>2. Account Opened (New)</label><input type="number" id="k2" placeholder="e.g. 10">
+<label>3. Customer Base (New)</label><input type="number" id="k3" placeholder="e.g. 15">
+<label>4. FCY (USD)</label><input type="number" id="k4" placeholder="e.g. 2000">
+<label>5. Merchant (New)</label><input type="number" id="k5" placeholder="e.g. 2">
+<label>6. DFS Collection</label><input type="number" id="k6" placeholder="e.g. 30000">
+<label>7. DFS Disbursement</label><input type="number" id="k7" placeholder="e.g. 20000">
+<label>8. IFB Deposit</label><input type="number" id="k8" placeholder="e.g. 40000">
+<label>9. RTGS (Birr)</label><input type="number" id="k9" placeholder="e.g. 25000">
+<button class="btn2" onclick="submitKPI()">Submit to Branch Manager →</button>
+<p style="font-size:13px">Branch Manager will Approve, then District Director can view.</p>
+</div>
+</div>
+
+<div id="d3" class="hide">
+<div class="card"><h3>📢 Director Message to All Employees</h3>
+<p id="dirOnly">Only District Director can write here. Staff will see it automatically.</p>
+<textarea id="dmsg" rows="4" placeholder="Write message to all employees... e.g. Good morning team, today focus on Deposit and RTGS..."></textarea>
+<button class="btn2" onclick="sendMsg()">Send Message to All →</button>
+<p style="font-size:13px">After you send, every employee will see this message on top of their Dashboard.</p>
+</div>
+</div>
+
+<div style="padding:0 12px 20px"><button class="btn" onclick="location.reload()">⬅ Logout</button></div>
+</div>
+
 <script>
-let DATA=JSON.parse(localStorage.getItem('jimma_data')||'[]');
-let USERS=JSON.parse(localStorage.getItem('jimma_users')||'[]');
-let ME=null;
-function doLogin(){let n=document.getElementById('uName').value.trim(),p=document.getElementById('uPass').value.trim(),r=document.getElementById('uRole').value;
-if(!n||!p) return alert('Write your name + password');
-if(r=='director'&&p!=='2323') return alert('Director password wrong. It is 2323');
-if(r=='branch'&&p!=='2121') return alert('Branch password wrong. It is 2121');
-if(r=='branch'){let u=USERS.find(x=>x.name.toLowerCase()==n.toLowerCase()); if(u&&u.status!=='APPROVED') return alert('Wait - Director has not approved you yet.');}
-ME={name:n,role:r}; localStorage.setItem('jimma_me',JSON.stringify(ME));
-document.getElementById('loginBox').style.display='none'; document.getElementById('app').style.display='block';
-document.getElementById('welcome').innerText='Welcome, '+n; document.getElementById('welcome2').innerText=(r=='director'?'District Director - Password 2323':'Branch Staff - Password 2121')+' • You can change password later (optional)';
-render();}
-function doRegister(){let n=document.getElementById('rName').value.trim(),b=document.getElementById('rBranch').value.trim(); if(!n||!b) return alert('Write name + branch'); USERS.push({name:n,branch:b,status:'PENDING'}); localStorage.setItem('jimma_users',JSON.stringify(USERS)); document.getElementById('loginMsg').innerText='✅ Registered! Wait for Director approval.'; render();}
-function logout(){localStorage.removeItem('jimma_me'); location.reload();}
-function show(t){['staff','bm','dir'].forEach(x=>document.getElementById(x).style.display=x==t?'block':'none'); ['tStaff','tBm','tDir'].forEach(x=>document.getElementById(x).classList.remove('on')); document.getElementById(t=='staff'?'tStaff':t=='bm'?'tBm':'tDir').classList.add('on');}
-function postData(){let br=document.getElementById('sBranch').value,cat=document.getElementById('sCat').value,t=document.getElementById('sTarget').value,a=document.getElementById('sActual').value; if(!br||!t||!a) return alert('Fill all boxes'); DATA.push({name:ME.name,branch:br,cat:cat,target:t,actual:a,status:'PENDING',date:new Date().toLocaleString()}); localStorage.setItem('jimma_data',JSON.stringify(DATA)); document.getElementById('sMsg').innerText='✅ Sent to BM!'; render();}
-function render(){document.getElementById('bmList').innerHTML=DATA.map((d,i)=>`<div class="item"><b>${d.branch}</b> • ${d.cat}<br>👤 ${d.name} | Target: ${d.target} | Actual: <b>${d.actual}</b><br><span class="badge ${d.status=='CORRECT'?'ok':d.status=='NOT CORRECT'?'no':'wait'}">${d.status}</span><br><br><button style="padding:10px 16px;background:#7a1f2b;color:#fff;border:0;border-radius:8px" onclick="approve(${i},'CORRECT')">✅ CORRECT</button> <button style="padding:10px 16px;background:#991b1b;color:#fff;border:0;border-radius:8px" onclick="approve(${i},'NOT CORRECT')">❌ NOT CORRECT</button></div>`).join('')||'No posts yet...';
-document.getElementById('userList').innerHTML=USERS.map((u,i)=>`<div class="item">👤 ${u.name} - ${u.branch} - <b>${u.status}</b> ${u.status=='PENDING'?`<button style="padding:8px 14px;background:#7a1f2b;color:#fff;border:0;border-radius:8px" onclick="approveUser(${i})">Approve ✅</button>`:''}</div>`).join('')||'No new users';
-let dir=DATA.filter(d=>d.status=='CORRECT').map(d=>`<tr><td>${d.branch}</td><td>${d.cat}</td><td>${d.name}</td><td>${d.target}</td><td>${d.actual}</td><td>${d.date}</td></tr>`).join(''); document.getElementById('dirList').innerHTML=`<table><tr><th>Branch</th><th>Category</th><th>Staff</th><th>Target</th><th>Actual</th><th>Date</th></tr>${dir}</table>`;}
-function approve(i,s){DATA[i].status=s; localStorage.setItem('jimma_data',JSON.stringify(DATA)); render();}
-function approveUser(i){USERS[i].status='APPROVED'; localStorage.setItem('jimma_users',JSON.stringify(USERS)); render(); alert('Approved! '+USERS[i].name+' can now login with 2121');}
-function exportExcel(){let rows=[["Branch","Category","Staff","Target","Actual","Date"]]; DATA.filter(d=>d.status=='CORRECT').forEach(d=>rows.push([d.branch,d.cat,d.name,d.target,d.actual,d.date])); let csv=rows.map(r=>r.join(",")).join("\n"); let a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="Jimma-Correct.csv"; a.click();}
-let saved=localStorage.getItem('jimma_me'); if(saved){ME=JSON.parse(saved); document.getElementById('loginBox').style.display='none'; document.getElementById('app').style.display='block'; document.getElementById('welcome').innerText='Welcome, '+ME.name;}
-render();
-</script></body></html>
+function showDash(){
+document.getElementById('login').style.display='none';
+document.getElementById('dash').classList.remove('hide');
+document.getElementById('showBranch').innerText=document.getElementById('branch').value;
+document.getElementById('showName').innerText=document.getElementById('myname').value;
+var m=localStorage.getItem('directorMsg');
+if(m){document.getElementById('showMsg').innerHTML='<div class="msg">📢 <b>Message from District Director:</b><br>'+m+'</div>';}
+if(document.getElementById('role').value!=='District Director'){document.getElementById('dmsg').disabled=true;document.getElementById('dirOnly').innerText='You are viewing as Staff / BM. Only Director can write.';}
+}
+function tab(id){['d1','d2','d3'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');['t1','t2','t3'].forEach(x=>document.getElementById(x).classList.remove('on'));if(id=='d1')document.getElementById('t1').classList.add('on');if(id=='d2')document.getElementById('t2').classList.add('on');if(id=='d3')document.getElementById('t3').classList.add('on');}
+function sendMsg(){var v=document.getElementById('dmsg').value;if(!v){alert('Please write a message first');return;}localStorage.setItem('directorMsg',v);document.getElementById('showMsg').innerHTML='<div class="msg">📢 <b>Message from District Director:</b><br>'+v+'</div>';alert('✅ Message sent to all employees!');}
+function submitKPI(){
+var data={branch:document.getElementById('branch').value,name:document.getElementById('myname').value,k1:document.getElementById('k1').value,k2:document.getElementById('k2').value,k3:document.getElementById('k3').value,k4:document.getElementById('k4').value,k5:document.getElementById('k5').value,k6:document.getElementById('k6').value,k7:document.getElementById('k7').value,k8:document.getElementById('k8').value,k9:document.getElementById('k9').value,date:new Date().toLocaleDateString()};
+localStorage.setItem('lastKPI',JSON.stringify(data));
+alert('✅ Submitted to Branch Manager! Waiting for Approval');
+}
+function downloadExcel(){
+var csv="Bunna Bank - Jimma District - Performance Report\nBranch,Date,Deposit,Account Opened,Customer Base,FCY,Merchant,DFS Collection,DFS Disbursement,IFB Deposit,RTGS\n";
+var last=localStorage.getItem('lastKPI');
+if(last){var d=JSON.parse(last);csv+=d.branch+","+d.date+","+d.k1+","+d.k2+","+d.k3+","+d.k4+","+d.k5+","+d.k6+","+d.k7+","+d.k8+","+d.k9+"\n";}
+csv+="\nDistrict Summary - 9 KPIs\nKPI,Target,Actual,Percent\nDeposit,2200000000,1900000000,86%\nAccount Opened,5000,4250,85%\nCustomer Base,300000,250000,83%\nFCY,50000000,41000000,82%\nMerchant,500,420,84%\nDFS Collection,800000000,680000000,85%\nDFS Disbursement,600000000,510000000,85%\nIFB Deposit,400000000,340000000,85%\nRTGS,200000000,170000000,85%\n";
+var blob=new Blob([csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Jimma-District-Report.csv';a.click();alert('✅ Excel file downloaded! Open it in Excel app.');
+}
+</script>
+</body></html>
