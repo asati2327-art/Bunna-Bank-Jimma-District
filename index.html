@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunna Bank - Jimma District</title>
+<style>
+body{font-family:sans-serif;background:#f5f0eb;margin:0}
+.h{background:#7a1f2b;color:white;padding:18px;text-align:center}
+.h img{width:170px;background:white;border-radius:12px;padding:6px}
+.card{background:white;margin:12px;padding:16px;border-radius:15px}
+input,select,textarea{width:94%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+.btn{background:#7a1f2b;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px}
+.btn2{background:#1a7a3a;color:white;border:none;padding:10px;width:100%;border-radius:10px}
+.btnExcel{background:#0b6e2f;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;margin-top:10px}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
+.b{background:white;border-radius:15px;padding:12px;text-align:center}
+.b h2{color:#7a1f2b;margin:0;font-size:18px}.b p{font-size:12px;margin:4px 0}
+.t{background:white;margin:12px;border-radius:15px;padding:15px}
+.r{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee;font-size:14px}
+.tab{display:flex;gap:5px;padding:0 12px}.tab button{flex:1;padding:10px;border:none;border-radius:10px;background:#ddd}.tab button.on{background:#7a1f2b;color:white}
+.hide{display:none}.msg{background:#fff3cd;border:2px solid #ffc107;margin:12px;padding:15px;border-radius:15px}
+.staff{background:white;margin:10px 12px;padding:12px;border-radius:15px;border-left:5px solid #ffc107}
+.ap{background:#1a7a3a;color:white;border:none;padding:8px 14px;border-radius:8px;margin-right:5px}.rj{background:#c62828;color:white;border:none;padding:8px 14px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#7a1f2b;color:white}
+.bar{background:#eee;height:10px;border-radius:10px}.fill{background:#1a7a3a;height:10px;border-radius:10px}
+.krow{background:white;margin:10px 12px;padding:12px;border-radius:15px}
+</style></head><body>
+<div class="h"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><h2>🏦 District Performance Management System</h2><p>Bunna Bank - Jimma District | Best District</p></div>
+<div id="login" class="card" style="text-align:center"><h3>🔐 Login</h3>
+<select id="role" onchange="roleChange()"><option>District Director</option><option>Branch Manager</option><option>Staff</option></select><br>
+<div id="branchBox"><select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select><br></div>
+<div id="districtLabel" class="hide" style="padding:10px;background:#e8f5e9;border-radius:10px"><b>District - All 23 Branches</b></div>
+<input id="myname" placeholder="Your Name"><br><input type="password" placeholder="Password"><br>
+<button class="btn" onclick="showDash()">Login → Dashboard</button><p>Practice Version</p></div>
+<div id="dash" class="hide"><div id="showMsg"></div>
+<div class="tab"><button id="t1" class="on" onclick="tab('d1')">Dashboard</button><button id="t2" onclick="tab('d2')">Daily Entry</button><button id="t3" onclick="tab('d3')">Director Message</button></div>
+<div id="d1">
+<div id="directorView"><h3 style="padding:0 12px">📊 District Dashboard - 9 KPIs</h3><div class="g">
+<div class="b"><h2>86%</h2><p>1. 💰 Deposit<br>1.9B / 2.2B</p></div><div class="b"><h2>85%</h2><p>2. 👤 Account<br>4250 / 5000</p></div><div class="b"><h2>83%</h2><p>3. 👥 Customer<br>250K / 300K</p></div><div class="b"><h2>82%</h2><p>4. 💵 FCY<br>41M / 50M</p></div><div class="b"><h2>84%</h2><p>5. 🏪 Merchant<br>420 / 500</p></div><div class="b"><h2>85%</h2><p>6. 📱 DFS Coll.<br>680M / 800M</p></div><div class="b"><h2>85%</h2><p>7. 💳 DFS Disb.<br>510M / 600M</p></div><div class="b"><h2>85%</h2><p>8. 🕌 IFB Deposit<br>340M / 400M</p></div><div class="b"><h2>85%</h2><p>9. 🔄 RTGS<br>170M / 200M</p></div></div>
+<div class="t"><h3>🏢 Branch Performance - 23 Branches</h3><div class="r"><span>1. JIMMA</span><b>95%</b></div><div class="r"><span>2. GAMBELLA</span><b>92%</b></div><div class="r"><span>3. AGARO</span><b>88%</b></div><div class="r"><span>4. BEDELLE</span><b>85%</b></div><div class="r"><span>5. METU</span><b>82%</b></div><div class="r"><span>23. DIMA</span><b>64%</b></div></div>
+<div class="t"><h3>📋 Summary - District</h3><p>Average: <b>78%</b> | Top: JIMMA 95% | Need Support: DIMA 64%</p><button class="btnExcel" onclick="downloadExcel()">📥 Download Excel Report</button></div></div>
+<div id="bmView" class="hide"><h3 style="padding:0 12px">📊 Branch Dashboard - <span id="bmBranchName">JIMMA</span> - 9 KPIs</h3>
+<div class="t"><table><tr><th>KPI</th><th>Target</th><th>Actual</th><th>%</th></tr><tr><td>Deposit</td><td>96M</td><td>85M</td><td>88%</td></tr><tr><td>Account</td><td>200</td><td>180</td><td>90%</td></tr><tr><td>Customer</td><td>12500</td><td>10500</td><td>84%</td></tr><tr><td>FCY</td><td>2M</td><td>1.6M</td><td>80%</td></tr><tr><td>Merchant</td><td>20</td><td>17</td><td>85%</td></tr><tr><td>DFS Coll.</td><td>32M</td><td>28M</td><td>87%</td></tr><tr><td>DFS Disb.</td><td>26M</td><td>21M</td><td>82%</td></tr><tr><td>IFB Deposit</td><td>17M</td><td>15M</td><td>86%</td></tr><tr><td>RTGS</td><td>8M</td><td>7.2M</td><td>90%</td></tr></table></div>
+<h3 style="padding:0 12px">👥 My Staff - Approve / Reject</h3><div id="staffList"></div>
+<div class="t"><button class="btnExcel" onclick="downloadExcel()">📥 Download Branch Excel</button></div></div>
+<div id="staffView" class="hide"><h3 style="padding:0 12px">👤 Staff Dashboard - <span id="stBranchName">JIMMA</span> - My 9 KPIs</h3>
+<p style="padding:0 12px">Type TODAY value → App auto calculates Total Actual, %, Progress, Summary</p>
+<div id="staffKPI"></div>
+<div class="t"><h3>📋 My Summary - Progress & Result</h3><p>Average Progress: <b id="avgPct">0%</b></p><div class="bar"><div class="fill" id="avgBar" style="width:0%"></div></div><p id="myStatus">Status: Not Submitted Yet</p><button class="btn2" onclick="submitKPI()">✅ Finalize & Submit to Manager →</button></div></div>
+</div>
+<div id="d2" class="hide"><div class="card"><h3>📝 Daily Entry - 9 KPIs</h3><p>Branch: <b id="showBranch">JIMMA</b> | Name: <b id="showName"></b></p>
+<label>1. Deposit</label><input type="number" id="k1" placeholder="e.g. 50000" oninput="calcStaff()">
+<label>2. Account Opened</label><input type="number" id="k2" placeholder="e.g. 10" oninput="calcStaff()">
+<label>3. Customer Base</label><input type="number" id="k3" placeholder="e.g. 15" oninput="calcStaff()">
+<label>4. FCY</label><input type="number" id="k4" placeholder="e.g. 2000" oninput="calcStaff()">
+<label>5. Merchant</label><input type="number" id="k5" placeholder="e.g. 2" oninput="calcStaff()">
+<label>6. DFS Collection</label><input type="number" id="k6" placeholder="e.g. 30000" oninput="calcStaff()">
+<label>7. DFS Disbursement</label><input type="number" id="k7" placeholder="e.g. 20000" oninput="calcStaff()">
+<label>8. IFB Deposit</label><input type="number" id="k8" placeholder="e.g. 40000" oninput="calcStaff()">
+<label>9. RTGS</label><input type="number" id="k9" placeholder="e.g. 25000" oninput="calcStaff()">
+<button class="btn2" onclick="submitKPI()">Submit to Branch Manager →</button></div></div>
+<div id="d3" class="hide"><div class="card"><h3>📢 Director Message</h3><p id="dirOnly">Only Director can write.</p><textarea id="dmsg" rows="4" placeholder="Write message..."></textarea><button class="btn2" onclick="sendMsg()">Send Message →</button></div></div>
+<div style="padding:0 12px 20px"><button class="btn" onclick="location.reload()">⬅ Logout</button></div></div>
+<script>
+var targets=[100000,20,30,5000,3,50000,40000,60000,30000];
+var names=['1. 💰 Deposit','2. 👤 Account Opened','3. 👥 Customer Base','4. 💵 FCY','5. 🏪 Merchant','6. 📱 DFS Collection','7. 💳 DFS Disbursement','8. 🕌 IFB Deposit','9. 🔄 RTGS'];
+var staffs=[{id:1,name:'Staff 1 - Asefa',detail:'Deposit 50,000 | Account 10 | FCY 2000',status:'Pending'},{id:2,name:'Staff 2 - Sara',detail:'Deposit 40,000 | Account 8 | FCY 1500',status:'Pending'},{id:3,name:'Staff 3 - Dawit',detail:'Deposit 65,000 | Account 12 | FCY 3000',status:'Pending'},{id:4,name:'Staff 4 - Hana',detail:'Deposit 30,000 | Account 6 | FCY 1000',status:'Pending'},{id:5,name:'Staff 5 - Yonas',detail:'Deposit 55,000 | Account 9 | FCY 2500',status:'Pending'}];
+function renderStaff(){var h='';staffs.forEach(function(s){h+='<div class="staff"><b>'+s.name+'</b><br><small>'+s.detail+'</small><br>Status: <b id="st'+s.id+'">'+s.status+'</b><br><br><button class="ap" onclick="approve('+s.id+')">✅ Approve</button><button class="rj" onclick="reject('+s.id+')">❌ Reject</button></div>'});document.getElementById('staffList').innerHTML=h;}
+function approve(id){var s=staffs.find(x=>x.id==id);s.status='✅ Approved';document.getElementById('st'+id).innerText=s.status;alert('✅ Approved '+s.name);}
+function reject(id){var s=staffs.find(x=>x.id==id);s.status='❌ Rejected';document.getElementById('st'+id).innerText=s.status;alert('❌ Rejected '+s.name);}
+renderStaff();
+function renderStaffKPI(){var h='';for(var i=0;i<9;i++){h+='<div class="krow"><b>'+names[i]+'</b><br>Target: <b>'+targets[i].toLocaleString()+'</b> | Today: <input type="number" id="today'+i+'" placeholder="Enter Today" oninput="calcStaff()" style="width:120px;padding:8px"> | Total Actual: <b id="act'+i+'">0</b> | %: <b id="pct'+i+'">0%</b><div class="bar"><div class="fill" id="bar'+i+'" style="width:0%"></div></div></div>';}document.getElementById('staffKPI').innerHTML=h;}
+renderStaffKPI();
+function calcStaff(){var totalPct=0;for(var i=0;i<9;i++){var today=Number(document.getElementById('today'+i).value||0);var pct=targets[i]>0?Math.round(today/targets[i]*100):0;if(pct>100)pct=100;document.getElementById('act'+i).innerText=today.toLocaleString();document.getElementById('pct'+i).innerText=pct+'%';document.getElementById('bar'+i).style.width=pct+'%';totalPct+=pct;var k=document.getElementById('k'+(i+1));if(k)k.value=today;}var avg=Math.round(totalPct/9);document.getElementById('avgPct').innerText=avg+'%';document.getElementById('avgBar').style.width=avg+'%';}
+function roleChange(){var r=document.getElementById('role').value;if(r=='District Director'){document.getElementById('branchBox').classList.add('hide');document.getElementById('districtLabel').classList.remove('hide');}else{document.getElementById('branchBox').classList.remove('hide');document.getElementById('districtLabel').classList.add('hide');}}roleChange();
+function showDash(){document.getElementById('login').style.display='none';document.getElementById('dash').classList.remove('hide');var r=document.getElementById('role').value;var br=document.getElementById('branch').value;document.getElementById('showBranch').innerText=(r=='District Director'?'DISTRICT - All 23 Branches':br);document.getElementById('showName').innerText=document.getElementById('myname').value;document.getElementById('bmBranchName').innerText=br;document.getElementById('stBranchName').innerText=br;['directorView','bmView','staffView'].forEach(x=>document.getElementById(x).classList.add('hide'));if(r=='District Director')document.getElementById('directorView').classList.remove('hide');if(r=='Branch Manager')document.getElementById('bmView').classList.remove('hide');if(r=='Staff')document.getElementById('staffView').classList.remove('hide');var m=localStorage.getItem('directorMsg');if(m)document.getElementById('showMsg').innerHTML='<div class="msg">📢 <b>Message:</b><br>'+m+'</div>';if(r!=='District Director')document.getElementById('dmsg').disabled=true;}
+function tab(id){['d1','d2','d3'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');['t1','t2','t3'].forEach(x=>document.getElementById(x).classList.remove('on'));if(id=='d1')document.getElementById('t1').classList.add('on');if(id=='d2')document.getElementById('t2').classList.add('on');if(id=='d3')document.getElementById('t3').classList.add('on');}
+function sendMsg(){var v=document.getElementById('dmsg').value;if(!v){alert('Please write message');return;}localStorage.setItem('directorMsg',v);document.getElementById('showMsg').innerHTML='<div class="msg">📢 <b>Message:</b><br>'+v+'</div>';alert('✅ Message sent!');}
+function submitKPI(){calcStaff();document.getElementById('myStatus').innerText='Status: ✅ Submitted - Waiting Manager Approval';alert('✅ Submitted to Branch Manager!');tab('d1');}
+function downloadExcel(){var csv="KPI,Target,Actual,Percent\nDeposit,2200000000,1900000000,86%\n";var blob=new Blob([csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Report.csv';a.click();}
+</script></body></html>
