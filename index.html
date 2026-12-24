@@ -104,4 +104,32 @@ if(s&&!document.getElementById('topSum')){
  s.prepend(d);
 }
 },1800);
+</script><script>
+setInterval(()=>{
+let B=['DISTRICT','JIMMA','GAMBELLA','NEKEMTE','ASSOSA','GHIMBI','ANGER GUTEE','BONGA','NEJO','NEWLAND','ABAJIFAR','MIZAN TEFERI','TEPPI','METU','BEDELLE','AGARO','METTI','AMAN','HERMATA','LIMMU','ABAMEGAL','GESHA','CHORA','DIMA'];
+document.querySelectorAll('select').forEach(s=>{
+let o=[...s.options].map(x=>x.text.trim().toUpperCase());
+if(o.includes('DISTRICT')&&o.includes('JIMMA')){
+B.forEach(b=>{if(!o.includes(b)){let n=document.createElement('option');n.text=b;n.value=b;s.add(n);}});
+}
+});
+document.querySelectorAll('h1,h2,h3').forEach(h=>{
+let t=h.innerText||'';
+if(t.includes('TODAY KPI')||t.includes('CUMULATIVE KPI')||t.includes('Per Branch')||t.includes('Cumulative Dashboard')||t.includes('Application Analysis')){
+h.style.display='none';
+let n=h.nextElementSibling;
+while(n&&!['H1','H2','H3'].includes(n.tagName)){
+n.style.display='none';n=n.nextElementSibling;
+}
+}
+});
+let s=[...document.querySelectorAll('div')].filter(e=>(e.innerText||'').includes('Smart Cumulative KPI')).sort((a,b)=>a.innerText.length-b.innerText.length)[0];
+if(s&&!document.getElementById('topSum')){
+let d=document.createElement('div');
+d.id='topSum';
+d.style.cssText='background:#fff8e6;border:2px solid gold;border-radius:14px;padding:12px;margin:10px 0';
+d.innerHTML='<h3>Top Performer Summary</h3><p>Gold: Top 1, 100%+</p><p>Green: 80-99%</p><p>Yellow: 50-79%</p><p>Red: Below 50%</p>';
+s.prepend(d);
+}
+},1500);
 </script>
