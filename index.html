@@ -257,4 +257,21 @@ window.showStaff=s=>{curS=s;
 window.upd2=(k,f,v)=>{REC[k]=REC[k]||{};REC[k][f]=v;localStorage.setItem('PROD_REC',JSON.stringify(REC));showStaff(curS);};
 showDistrict();
 },4000);
+</script><script>
+setTimeout(()=>{
+let app=[...document.querySelectorAll('div')].find(d=>d.innerText.includes('BUNNA BANK')&&d.style.position=='fixed');
+if(!app)return;
+let oldB=window.showBranch,oldS=window.showStaff,oldD=window.showDistrict;
+function smooth(text,fn){
+ app.style.transition='opacity .5s';app.style.opacity=0;
+ setTimeout(()=>{
+  app.innerHTML=`<div style="text-align:center;padding:80px"><h1>☕</h1><h3>${text}</h3><p>Please wait...</p></div>`;
+  app.style.opacity=1;
+  setTimeout(()=>{fn();app.scrollTop=0;},900);
+ },500);
+}
+window.showBranch=b=>smooth('Step 2: Select Staff<br>'+b,()=>oldB(b));
+window.showStaff=s=>smooth('Step 3: Customers of<br>'+s,()=>oldS(s));
+window.showDistrict=()=>smooth('Step 1: Select Branch',()=>oldD());
+},4500);
 </script>
