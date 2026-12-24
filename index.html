@@ -218,4 +218,43 @@ f2.onchange=e=>{let r=new FileReader();r.onload=x=>{
 };r.readAsArrayBuffer(e.target.files[0]);};
 render();
 },2500);
+</script><script>
+setTimeout(()=>{
+let DB=JSON.parse(localStorage.getItem('PROD_DB')||'{}');
+let REC=JSON.parse(localStorage.getItem('PROD_REC')||'{}');
+let app=document.createElement('div');
+app.style="position:fixed;inset:0;overflow:auto;background:#FFF8F0;z-index:9999;padding:15px;font-family:sans-serif";
+document.body.appendChild(app);
+let curB='',curS='';
+function dep(prefix){return Object.entries(REC).filter(([k])=>k.startsWith(prefix)).reduce((a,[,v])=>a+(+v.dep||0),0)}
+function head(t){return `<div style="background:linear-gradient(135deg,#521517,#1D2B32);color:#fff;padding:18px;border-radius:16px"><h2>☕ BUNNA BANK</h2><p>Bank of the Visionaries</p><h3>${t}</h3></div><br>`}
+function card(html,click){return `<div onclick="${click}" style="background:#fff;border-left:6px solid #521517;padding:15px;margin:10px 0;border-radius:12px;box-shadow:0 2px 8px #0002">${html}</div>`}
+window.showDistrict=()=>{
+ app.innerHTML=head('Jimma District Dashboard')+Object.keys(DB).map(b=>{
+  let staff=Object.keys(DB[b]).length;
+  let cust=Object.values(DB[b]).flat().length;
+  return card(`<b>🏦 ${b}</b><br>${staff} Staff | ${cust} Customers<br>💰 Collected: ETB ${dep(b).toLocaleString()}<br>Tap to open ›`,`showBranch('${b}')`);
+ }).join('');
+};
+window.showBranch=b=>{curB=b;
+ app.innerHTML=head(b+' Branch')+`<button onclick="showDistrict()">⬅ District</button>`+
+ Object.keys(DB[b]).map(s=>card(`<b>👤 ${s}</b><br>${DB[b][s].length} Customers Assigned<br>💰 ETB ${dep(b+'|'+s).toLocaleString()}<br>Tap to see his customers ›`,`showStaff('${s}')`)).join('');
+};
+window.showStaff=s=>{curS=s;
+ app.innerHTML=head(curB+' › '+s)+`<button onclick="showBranch('${curB}')">⬅ Staff List</button><h3>${DB[curB][s].length} Customers</h3>`+
+ DB[curB][s].map((c,i)=>{
+  let k=curB+'|'+s+'|'+i,r=REC[k]||{};
+  let color=r.st=='Productive'?'green':r.st=='Deposited'?'#1D2B32':r.st=='Promised'?'orange':'red';
+  return `<div style="background:#fff;padding:12px;margin:10px 0;border-radius:12px;border-top:5px solid ${color}">
+  <b>${i+1}. ${c.slice(0,4).join(' | ')}</b><br>
+  <select onchange="upd2('${k}','st',this.value)">
+  ${['Not Contacted','Contacted','Promised','Visited','Deposited','Productive'].map(x=>`<option ${r.st==x?'selected':''}>${x}</option>`).join('')}
+  </select>
+  <input type="number" placeholder="Deposit ETB" value="${r.dep||''}" onchange="upd2('${k}','dep',this.value)">
+  <input type="date" value="${r.date||''}" onchange="upd2('${k}','date',this.value)">
+  </div>`}).join('');
+};
+window.upd2=(k,f,v)=>{REC[k]=REC[k]||{};REC[k][f]=v;localStorage.setItem('PROD_REC',JSON.stringify(REC));showStaff(curS);};
+showDistrict();
+},4000);
 </script>
