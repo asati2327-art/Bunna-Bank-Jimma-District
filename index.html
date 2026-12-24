@@ -43,4 +43,44 @@ setTimeout(()=>{
  };
  cum();
 },800);
+</script><script>
+setTimeout(()=>{
+document.querySelectorAll('div').forEach(d=>{if(d.innerText&&d.innerText.startsWith('📊 Cumulative Dashboard'))d.remove()});
+let rows=[];for(let i=0;i<localStorage.length;i++){try{let a=JSON.parse(localStorage.getItem(localStorage.key(i)));if(Array.isArray(a)&&a[0]&&a[0].vals)rows=a}catch(e){}}
+let branches=[...new Set(rows.map(r=>r.branch))];
+let box=document.createElement('div');
+box.style.cssText='background:#fff;margin:10px;padding:14px;border-radius:16px;box-shadow:0 2px 10px #ddd';
+box.innerHTML=`<h3 style="color:#7a1f2b;margin:0">🏆 Smart Cumulative KPI</h3>
+<select id="sb" style="width:100%;padding:11px;margin:8px 0;border-radius:10px"><option value="">DISTRICT - ALL BRANCHES</option>${branches.map(b=>`<option>${b}</option>`).join('')}</select>
+<div id="sk" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<input id="ss" placeholder="🔍 Search staff" style="width:100%;padding:11px;margin:10px 0;border-radius:10px;box-sizing:border-box">
+<div id="sr"></div>
+<div id="sc" style="margin-top:10px"></div>`;
+document.body.appendChild(box);
+let curK=K[0];
+function data(){return rows.filter(r=>r.status=='approved'&&(!sb.value||r.branch==sb.value))}
+function draw(){
+ let d=data();
+ sk.innerHTML=K.map(k=>{
+  let s=d.reduce((x,r)=>x+(+r.vals[k]||0),0);
+  return `<div onclick="curK='${k}';draw()" style="background:${k==curK?'#7a1f2b':'#f5f0eb'};color:${k==curK?'#fff':'#222'};padding:10px;border-radius:12px;text-align:center;cursor:pointer"><small>${k}</small><h3 style="margin:3px">${s.toLocaleString()}</h3></div>`}).join('');
+ let staff={};
+ d.forEach(r=>{staff[r.staff]=staff[r.staff]||{b:r.branch,v:0};staff[r.staff].v+=(+r.vals[curK]||0)});
+ let list=Object.entries(staff).filter(x=>x[0].toLowerCase().includes(ss.value.toLowerCase())).sort((a,b)=>b[1].v-a[1].v);
+ sr.innerHTML=`<h4 style="color:#7a1f2b">👥 ${curK} Staff Ranking</h4>`+list.map((x,i)=>{
+  let icon=i==0?'🏆':x[1].v>0?'🟢':'🔴';
+  return `<div onclick="commentStaff('${x[0]}')" style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>${i+1}. ${icon} ${x[0]}<br><small>${x[1].b}</small></span><b>${x[1].v.toLocaleString()}</b></div>`}).join('');
+ let cm=JSON.parse(localStorage.getItem('kpiComments')||'[]');
+ sc.innerHTML='<h4>🔔 Comments / Alerts</h4>'+cm.slice(-5).reverse().map(c=>`<div style="background:#fff8e6;padding:8px;border-radius:10px;margin:5px 0">💬 <b>${c.staff}</b>: ${c.text}</div>`).join('');
+}
+window.curK=curK;window.draw=draw;
+window.commentStaff=n=>{
+ let t=prompt('Comment / congratulations / alert for '+n);
+ if(!t)return;
+ let cm=JSON.parse(localStorage.getItem('kpiComments')||'[]');
+ cm.push({staff:n,text:t,date:new Date().toISOString()});
+ localStorage.setItem('kpiComments',JSON.stringify(cm));draw();
+};
+sb.onchange=draw;ss.oninput=draw;draw();
+},1300);
 </script>
