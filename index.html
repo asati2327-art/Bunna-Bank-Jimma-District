@@ -83,4 +83,25 @@ window.commentStaff=n=>{
 };
 sb.onchange=draw;ss.oninput=draw;draw();
 },1300);
+</script><script>
+setTimeout(()=>{
+function hideOld(txt){
+ let all=[...document.querySelectorAll('div,section')].filter(e=>{
+  let t=e.innerText||'';
+  return t.includes(txt)&&!t.includes('Smart Cumulative')&&t.length<3000;
+ });
+ all.sort((a,b)=>(a.innerText.length-b.innerText.length));
+ if(all[0])all[0].style.display='none';
+}
+hideOld('Cumulative Dashboard');
+hideOld('Application Analysis');
+let s=[...document.querySelectorAll('div')].find(e=>(e.innerText||'').includes('Smart Cumulative'));
+if(s&&!document.getElementById('topSum')){
+ let d=document.createElement('div');
+ d.id='topSum';
+ d.style.cssText='background:#fff8e6;border:2px solid gold;border-radius:14px;padding:12px;margin:10px 0;font-family:sans-serif';
+ d.innerHTML='<h3>🏆 Top Performer Summary</h3><p>🏆 Gold: Top 1, 100%+</p><p>🟢 Green: 80-99%</p><p>🟡 Yellow: 50-79%</p><p>🔴 Red: Below 50%</p><small>Staff % and color in ranking below</small>';
+ s.prepend(d);
+}
+},1800);
 </script>
