@@ -274,4 +274,19 @@ window.showBranch=b=>smooth('Step 2: Select Staff<br>'+b,()=>oldB(b));
 window.showStaff=s=>smooth('Step 3: Customers of<br>'+s,()=>oldS(s));
 window.showDistrict=()=>smooth('Step 1: Select Branch',()=>oldD());
 },4500);
+</script><script>
+setTimeout(()=>{
+let app=[...document.querySelectorAll('div')].find(d=>d.style.position=='fixed'&&d.innerText.includes('BUNNA BANK'));
+if(!app)return;
+app.style.display='none';
+let btn=document.createElement('button');
+btn.innerText='☕ Open Productive Accounts';
+btn.style="position:fixed;bottom:20px;left:15px;right:15px;padding:18px;background:#521517;color:#fff;font-size:18px;border-radius:14px;z-index:10000";
+btn.onclick=()=>{app.style.display='block';btn.style.display='none';window.showDistrict();};
+let close=document.createElement('button');
+close.innerText='✖ Close';
+close.style="position:fixed;top:15px;right:15px;padding:10px;background:#1D2B32;color:#fff;border-radius:10px;z-index:10001";
+close.onclick=()=>{app.style.display='none';btn.style.display='block';};
+document.body.appendChild(btn);app.appendChild(close);
+},5000);
 </script>
