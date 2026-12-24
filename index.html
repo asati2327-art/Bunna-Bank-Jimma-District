@@ -6,4 +6,41 @@ const SB="https://ytksrskzzdsupwbkkleh.supabase.co/rest/v1/daily_reports";
 const SK="sb_publishable_ebnLcG9a6Fkw7RGnZB2Wmg_BWsrPMzc";
 const _set=localStorage.setItem.bind(localStorage);
 localStorage.setItem=function(k,v){_set(k,v);try{let a=JSON.parse(v);if(Array.isArray(a)&&a[0]&&a[0].branch&&a[0].vals){a.forEach(r=>{fetch(SB,{method:"POST",headers:{apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({branch:r.branch,staff_name:r.staff,status:r.status,daily_visits:parseInt(r.visits)||0,note:JSON.stringify(r)})})})}}catch(e){}};
+</script><script>
+setTimeout(()=>{
+ if(!window.K)window.K=[];
+ if(!K.includes('ATM Activation'))K.push('ATM Activation');
+ document.querySelectorAll('select').forEach(s=>{
+  if(s.innerHTML.includes('Director')&&!s.innerHTML.includes('Supervisor'))
+   s.innerHTML+='<option>District Supervisor</option>';
+ });
+ let d=document.createElement('div');
+ d.innerHTML=`<div style="background:#fff;margin:10px;padding:14px;border-radius:15px">
+ <h3 style="color:#7a1f2b">📊 Cumulative Dashboard</h3>
+ <div style="display:flex;gap:6px"><input type="date" id="cf" style="flex:1;padding:10px"><input type="date" id="ct" style="flex:1;padding:10px"></div>
+ <select id="cb" style="width:100%;padding:11px;margin:6px 0"><option value="">ALL 24 WORK UNITS</option></select>
+ <button onclick="cum()" style="width:100%;padding:12px;background:#7a1f2b;color:#fff;border:0;border-radius:10px">Show Cumulative</button>
+ <div id="cbox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"></div>
+ <div id="cstaff"></div></div>`;
+ document.body.prepend(d);
+ let t=new Date().toISOString().slice(0,10);
+ cf.value=t.slice(0,8)+'01';ct.value=t;
+ window.cum=function(){
+  let rows=[];
+  for(let i=0;i<localStorage.length;i++){
+   try{let a=JSON.parse(localStorage.getItem(localStorage.key(i)));
+   if(Array.isArray(a)&&a[0]&&a[0].vals)rows=a;}catch(e){}
+  }
+  let br=[...new Set(rows.map(r=>r.branch))];
+  if(cb.options.length==1)br.forEach(b=>cb.innerHTML+=`<option>${b}</option>`);
+  rows=rows.filter(r=>r.status=='approved'&&r.date>=cf.value&&r.date<=ct.value&&(!cb.value||r.branch==cb.value));
+  cbox.innerHTML=K.map(k=>{
+   let s=rows.reduce((x,r)=>x+(+r.vals[k]||0),0);
+   return `<div style="background:#f5f0eb;padding:12px;border-radius:12px;text-align:center"><small>${k}</small><h3 style="color:#7a1f2b;margin:4px">${s.toLocaleString()}</h3></div>`}).join('');
+  let staff={};
+  rows.forEach(r=>{staff[r.staff]=(staff[r.staff]||0)+(+r.vals[K[0]]||0)});
+  cstaff.innerHTML='<h4>👥 Staff Cumulative - '+K[0]+'</h4>'+Object.entries(staff).sort((a,b)=>b[1]-a[1]).map(x=>`<div style="display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #eee"><span>${x[0]}</span><b>${x[1].toLocaleString()}</b></div>`).join('');
+ };
+ cum();
+},800);
 </script>
