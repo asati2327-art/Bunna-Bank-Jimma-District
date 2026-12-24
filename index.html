@@ -123,7 +123,41 @@ n.style.display='none';n=n.nextElementSibling;
 }
 }
 });
-let s=[...document.querySelectorAll('div')].filter(e=>(e.innerText||'').includes('Smart Cumulative KPI')).sort((a,b)=>a.innerText.length-b.innerText.length)[0];
+let s=[...document.querySelectorAll('div')].filter(e=>(e.innerText||'').includes('Smart Cumulative KPI')).sort((a,b)=>a.innerText.length-b.innerText.length)[0];<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script>
+setTimeout(()=>{
+let d=document.createElement('div');
+d.style="background:#fff;padding:15px;margin:15px;border-radius:12px;font-family:sans-serif";
+d.innerHTML=`<h3>🎯 Productive Accounts</h3>
+<select id="role2"><option>District Director</option><option>Branch Manager</option><option>Branch Staff</option></select>
+<select id="pb"><option>ABAJIFAR</option><option>HERMATA</option><option>JIMMA</option><option>ABAMEGAL</option></select>
+<input id="ps" placeholder="Staff names, comma separated" style="width:100%;padding:10px;margin:8px 0">
+<input type="file" id="pf" accept=".xlsx,.xls">
+<div id="sum"></div><div id="po"></div>`;
+document.body.appendChild(d);
+function show(cust){
+let staff=ps.value.split(',').map(s=>s.trim()).filter(Boolean);
+let saved=JSON.parse(localStorage.getItem('status_'+pb.value)||'{}');
+sum.innerHTML=`<b>${role2.value} | ${pb.value}: ${cust.length} customers</b>`;
+po.innerHTML=cust.slice(0,100).map((c,i)=>`<div style="border-top:1px solid #ddd;padding:8px">
+${i+1}. ${Object.values(c).slice(0,4).join(' | ')}<br>
+<b>Staff:</b> ${staff.length?staff[i%staff.length]:'-'}
+<select onchange="let s=JSON.parse(localStorage.getItem('status_${pb.value}')||'{}');s[${i}]=this.value;localStorage.setItem('status_${pb.value}',JSON.stringify(s))">
+<option>Not Contacted</option><option ${saved[i]=='Contacted'?'selected':''}>Contacted</option>
+<option ${saved[i]=='Promised'?'selected':''}>Promised</option>
+<option ${saved[i]=='Deposited'?'selected':''}>Deposited</option>
+<option ${saved[i]=='No Answer'?'selected':''}>No Answer</option></select>
+<input type="number" placeholder="New Balance"></div>`).join('');
+}
+pf.onchange=e=>{let r=new FileReader();r.onload=x=>{
+let wb=XLSX.read(x.target.result),rows=[];
+wb.SheetNames.forEach(n=>rows.push(...XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''})));
+localStorage.setItem('prod_'+pb.value,JSON.stringify(rows));show(rows);
+};r.readAsArrayBuffer(e.target.files[0]);};
+pb.onchange=()=>show(JSON.parse(localStorage.getItem('prod_'+pb.value)||'[]'));
+role2.onchange=pb.onchange;
+},2000);
+</script>
 if(s&&!document.getElementById('topSum')){
 let d=document.createElement('div');
 d.id='topSum';
