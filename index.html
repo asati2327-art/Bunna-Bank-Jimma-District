@@ -166,4 +166,56 @@ d.innerHTML='<h3>Top Performer Summary</h3><p>Gold: Top 1, 100%+</p><p>Green: 80
 s.prepend(d);
 }
 },1500);
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+setTimeout(()=>{
+let old=document.getElementById('pf'); if(old) old.closest('div').style.display='none';
+let d=document.createElement('div');
+d.style="background:#fff;padding:15px;margin:15px;border-radius:12px;font-family:sans-serif";
+d.innerHTML=`<h3>🎯 Productive Accounts - District</h3>
+<div id="dist"></div>
+<select id="b2"><option>ABAJIFAR</option><option>HERMATA</option><option>JIMMA</option><option>ABAMEGAL</option></select>
+<input type="file" id="f2" accept=".xlsx,.xls"><br><br>
+<select id="s2"><option value="">All Staff</option></select>
+<div id="rank"></div><div id="list"></div>`;
+document.body.appendChild(d);
+let DB=JSON.parse(localStorage.getItem('PROD_DB')||'{}');
+let REC=JSON.parse(localStorage.getItem('PROD_REC')||'{}');
+function save(){localStorage.setItem('PROD_DB',JSON.stringify(DB));localStorage.setItem('PROD_REC',JSON.stringify(REC));}
+function render(){
+ dist.innerHTML=Object.keys(DB).map(b=>{
+  let c=Object.values(DB[b]).flat().length;
+  let dep=Object.entries(REC).filter(([k])=>k.startsWith(b)).reduce((a,[,v])=>a+(+v.dep||0),0);
+  return `<div>🏦 <b>${b}</b>: ${c} customers | Collected ETB ${dep.toLocaleString()}</div>`;
+ }).join('')||'Upload 4 branch Excel files';
+ let branch=DB[b2.value]||{};
+ s2.innerHTML='<option value="">All Staff</option>'+Object.keys(branch).map(s=>`<option>${s}</option>`).join('');
+ rank.innerHTML='<h4>🏆 Staff Ranking</h4>'+Object.keys(branch).map(s=>{
+  let dep=Object.entries(REC).filter(([k])=>k.startsWith(b2.value+'|'+s)).reduce((a,[,v])=>a+(+v.dep||0),0);
+  return `<div>${s}: ${branch[s].length} cust | ETB ${dep.toLocaleString()}</div>`;
+ }).join('');
+ let staffs=s2.value?[s2.value]:Object.keys(branch);
+ list.innerHTML=staffs.map(s=>`<h4>👤 ${s}</h4>`+branch[s].map((c,i)=>{
+  let k=b2.value+'|'+s+'|'+i, r=REC[k]||{};
+  return `<div style="border-top:1px solid #ddd;padding:8px">${i+1}. ${c.slice(0,4).join(' | ')}<br>
+  <select onchange="upd('${k}','st',this.value)">
+  ${['Not Contacted','Contacted','Promised','Visited','Deposited','Productive'].map(x=>`<option ${r.st==x?'selected':''}>${x}</option>`).join('')}
+  </select>
+  <input type="number" placeholder="Deposit ETB" value="${r.dep||''}" onchange="upd('${k}','dep',this.value)">
+  <input type="date" value="${r.date||''}" onchange="upd('${k}','date',this.value)">
+  </div>`;}).join('')).join('');
+}
+window.upd=(k,f,v)=>{REC[k]=REC[k]||{};REC[k][f]=v;save();render();};
+b2.onchange=render; s2.onchange=render;
+f2.onchange=e=>{let r=new FileReader();r.onload=x=>{
+ let wb=XLSX.read(new Uint8Array(x.target.result),{type:'array'});
+ DB[b2.value]={};
+ wb.SheetNames.forEach(n=>{
+  let a=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''});
+  DB[b2.value][n]=a.filter(row=>row.join('').length>15);
+ });
+ save();render();alert(b2.value+' uploaded ✅');
+};r.readAsArrayBuffer(e.target.files[0]);};
+render();
+},2500);
 </script>
